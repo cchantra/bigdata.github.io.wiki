@@ -18,9 +18,11 @@ HDFS commands cheat sheet [(1)](https://github.com/san089/Cloudera_Material/blob
 [Example installation and runs](https://sites.google.com/view/bigdatafall2021/wordcount-example)
 https://youtu.be/wb94F6-Op0A
 [python mapreduce](https://sites.google.com/view/bigdatafall2021/python-map-reduce)
+
 3.    Data store Example on HDFS,  Hive , HBase, Pig   
+
 <[hive ](https://docs.google.com/document/d/1MTirS6RWweo0RuFpjrEy21UUgzaA_lZmiiGB7JdoeCM/edit?usp=drive_link)  [hbase ](https://docs.google.com/document/d/1j_Z0o0nfqMeKieBGNLv4AZKrdhfd5bJ9IogPPWCpQAA/edit?usp=sharing)[pig ](https://docs.google.com/document/d/1dzBhB_gLOWQNy7u0p92MgQsxi3IMQxO8P8LuL3HAB0A/edit?usp=drive_link) [lecture hive,pig](https://docs.google.com/presentation/d/11Vig9fLCl7KxWEMk36TkNwUnfwacu2WV/edit?usp=drive_link&ouid=114529336130980649026&rtpof=true&sd=true) [lecture-hbase](https://docs.google.com/presentation/d/0B2hAew2Qw4bHWnFEZ0lpeXMtQkk/edit?usp=drive_link&ouid=114529336130980649026&resourcekey=0-ROMbkpSe01OZGXrWc07BeQ&rtpof=true&sd=true)> <[hbase video lecture](https://youtu.be/cPXsnzm-zZA)> [<hive_pig_video>](https://youtu.be/ohBRkQdoILk)  
-[hive beeline](https://docs.google.com/document/d/1Y6RCleBFEFUMFueSr5ZLh3oxAHPQ52fZ1WT3g7hgWCY/edit?usp=drive_link)
+[hive beeline](https://github.com/cchantra/bigdata.github.io/wiki/Pyhive-Beeline) 
 [<pyhive_pyarrow>](https://docs.google.com/document/d/1Y6RCleBFEFUMFueSr5ZLh3oxAHPQ52fZ1WT3g7hgWCY/edit?usp=sharing)  
 [<happybase>](https://drive.google.com/file/d/1lDAXdpGaFCcV2p2JorgNGetUBRL32v_N/view?usp=sharing)
 [<parquet>](https://docs.google.com/document/d/1TRNJtFMwbHrq2tcqx_yw6e8G8mOUaWCs6qSGV4t64Ww/edit?usp=drive_link)
