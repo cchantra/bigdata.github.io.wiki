@@ -50,8 +50,8 @@ pig -x local
 grunt>REGISTER '/home/hadoop/pig/myscripts/my_udfs.py' using jython as my_special_udfs
 ```
 
-# load data ** data must be in hdfs
-
+# load data 
+** data must be in hdfs **
 ```
 grunt>users = LOAD 'hdts://localhost:9000/demo2.txt' AS (name: chararray);
 grunt>dump users
@@ -84,7 +84,7 @@ job_local1364112294_0003
 
 ```
 
-* Then use udfs
+#  use udfs
 
 ```console
 
