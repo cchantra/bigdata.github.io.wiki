@@ -1,6 +1,6 @@
-* Pre-requisite : install python3 if you haven't.
+# Pre-requisite : install python3 if you haven't.
 
-*  download pig_util.py 
+# download pig_util.py 
 
 ```
 wget -O pig_utils.py  https://raw.githubusercontent.com/sigmoidanalytics/spork/master/src/python/streaming/pig_util.py 
@@ -24,7 +24,7 @@ then don't forget to
 
 `mv pig_utils.py  $PIG_HOME/src/python/streaming/pig_utils.py`
 
-*  create python file: my_udfs.py in folder myscripts
+# create python file: my_udfs.py in folder myscripts
 
 ```
 import sys
@@ -42,7 +42,7 @@ note that the default pythonpath for pigudf is `$PIG_HOME/src/python/streaming `
 so we have to move the pig_utils.py there.
 
 
-* register python
+# register python
 
 ```console
 pig -x local
@@ -50,7 +50,7 @@ pig -x local
 grunt>REGISTER '/home/hadoop/pig/myscripts/my_udfs.py' using jython as my_special_udfs
 ```
 
-* load data ** data must be in hdfs
+# load data ** data must be in hdfs
 
 ```
 grunt>users = LOAD 'hdts://localhost:9000/demo2.txt' AS (name: chararray);
@@ -166,7 +166,7 @@ Total records proactively spilled: 0
 
 ```
 
-* References
+# References
 
 (https://www.codementor.io/sheena/extending-hadoop-apache-pig-with-python-udfs-du107mj6t)
 
