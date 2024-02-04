@@ -854,7 +854,7 @@ Try to organize the data into columns and import it.
 Try to make useful query from it.
  
 
-# Refereces
+# References
 
 http://www.paul4llen.com/installing-apache-hbase-on-centos-6/
 
