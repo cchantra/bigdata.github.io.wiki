@@ -75,7 +75,7 @@ OK
 Time taken: 2.041 seconds
 ```
 
-#  start hiveserver2 (if you ‘ve done this, skip it)
+#  Start hiveserver2 (if you ‘ve done this, skip it)
 my case: hive is at /home/hadoop
 ```shell-session
 cd hive/
@@ -83,7 +83,7 @@ bin/hive --service metastore
 bin/hiveserver2 &
 ```
 
-#  next, using beeline to connect via jdbc
+#   Use beeline to connect via jdbc
 
  test connection
 ```
