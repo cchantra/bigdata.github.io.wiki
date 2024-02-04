@@ -3,7 +3,7 @@
 # download pig_util.py 
 
 ```
-wget -O pig_utils.py  https://raw.githubusercontent.com/sigmoidanalytics/spork/master/src/python/streaming/pig_util.py 
+wget -O pig_utils.py  https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/pig/pig_util.py
 ```
 
 
