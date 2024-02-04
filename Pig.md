@@ -4,7 +4,7 @@
 
 Download Pig. We consider pig-0.17.0
 ```
-wget [ https://downloads.apache.org/pig/pig-0.17.0/pig-0.17.0.tar.gz](https://downloads.apache.org/pig/pig-0.17.0/pig-0.17.0.tar.gz)
+wget  https://downloads.apache.org/pig/pig-0.17.0/pig-0.17.0.tar.gz  
 ```
 
 
