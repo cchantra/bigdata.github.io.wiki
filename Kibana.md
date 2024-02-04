@@ -86,7 +86,8 @@ Follow the instruction in: https://stackify.com/elasticsearch-tutorial/
 
 ```
 
-PUT /my_index {   "settings": {     "number_of_shards":   1,      "number_of_replicas": 0   } }
+PUT /my_index 
+{   "settings": {     "number_of_shards":   1,      "number_of_replicas": 0   } }
 ```
 
 https://www.elastic.co/guide/en/elasticsearch/guide/current/_talking_to_elasticsearch.html
