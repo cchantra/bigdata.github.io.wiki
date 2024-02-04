@@ -465,7 +465,6 @@ hdfs dfs -put 4300-preproc.txt /dfs
 pig script
 
 ```
-
 A = load 'hdfs://localhost:9000/dfs/4300-preproc.txt' using PigStorage('\n') AS chararray;
 
 B = rank A;
@@ -480,7 +479,6 @@ STORE E INTO '/dfs/result.txt' USING PigStorage( );
 ```
 
 # References
-
 
 
 https://pig.apache.org/docs/latest/basic.html
