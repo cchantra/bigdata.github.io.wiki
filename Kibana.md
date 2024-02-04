@@ -72,3 +72,31 @@ sudo systemctl start kibana.service
 
 sudo systemctl status kibana.service
 ```
+
+
+Follow the instruction in: https://stackify.com/elasticsearch-tutorial/
+
+1. to create index 
+
+2. read index
+
+3. update  
+
+4. search
+
+```
+
+PUT /my_index {   "settings": {     "number_of_shards":   1,      "number_of_replicas": 0   } }
+```
+
+https://www.elastic.co/guide/en/elasticsearch/guide/current/_talking_to_elasticsearch.html
+
+In elasticsearch, we index, search, sort, and filter documents
+
+Elasticsearch uses JavaScript Object Notation, or JSON, as the serialization format for documents. 
+
+# References
+
+https://www.elastic.co/blog/a-practical-introduction-to-elasticsearch
+
+https://www.elastic.co/guide/en/kibana/current/getting-started.html
