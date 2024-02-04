@@ -1,6 +1,5 @@
-# PyHive/Beeline
 
-## Requirements
+# Requirements
 
 
  * install mysql or derby jdbc driver
@@ -24,7 +23,7 @@ sudo apt-get install python-pip
 ```
  
 
- *  Install related modules
+ #  Install related modules
 
 ```
 sudo apt-get install libsasl2-dev
@@ -45,7 +44,7 @@ sudo dpkg-reconfigure locales
 ```
  
 
-* Next create hive data
+#  Next create hive data
 
 
 Assume demo.txt contains:
@@ -76,7 +75,7 @@ OK
 Time taken: 2.041 seconds
 ```
 
-* start hiveserver2 (if you ‘ve done this, skip it)
+#  start hiveserver2 (if you ‘ve done this, skip it)
 my case: hive is at /home/hadoop
 ```shell-session
 cd hive/
@@ -84,9 +83,9 @@ bin/hive --service metastore
 bin/hiveserver2 &
 ```
 
-* next, using beeline to connect via jdbc
+#  next, using beeline to connect via jdbc
 
-test connection
+ test connection
 ```
 apache-hive/bin/beeline -u jdbc:hive2://
 ```
