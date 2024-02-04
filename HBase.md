@@ -1,3 +1,5 @@
+
+
 Assume you have setup Java and Hadoop already.
 
 #  Installing HBase
@@ -132,9 +134,8 @@ add the following
 <value>hdfs://localhost:9000/hbase_data</value>
 </property>
 ```
-
-![](https://lh4.googleusercontent.com/ZfuxTiqVQLsXi1t1Xt1TLPgcArGd_qeHsDAL-EVP9yrBy0ybZE31JKhJe4YEBx2k0OeMi6Kyag6WqCTBRUGCgoHHTD8aQ0JHnqcjACvNQVUAoEigUdeo5dn3QpnrlJkjBw=w1280)
-
+![hbase1](https://github.com/cchantra/bigdata.github.io/assets/9667857/689c5e56-7669-4df0-bd8f-7dec61687ac4)
+ 
 
 For example, in
 my hbase-site.xml 
