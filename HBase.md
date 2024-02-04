@@ -247,6 +247,9 @@ cd /home/hadoop/hbase/bin
 
 Note: Before starting HBase, **make sure Hadoop is running.**
 
+![hbase2](https://github.com/cchantra/bigdata.github.io/assets/9667857/534883e7-5ba4-4898-8eb5-892b3ded7dd7)
+
+
 Checking the HBase Directory in HDFS
 HBase creates its directory in HDFS. To see the created directory, browse to Hadoop bin and type the following command.
 
@@ -296,10 +299,10 @@ To stop a region server, use the following command.
 ```
 ./bin/local-regionservers.sh stop 3
 ```
- 
-Make sure that you have:
+![hbase3](https://github.com/cchantra/bigdata.github.io/assets/9667857/bbae7abb-db21-4aff-908b-b0dca4a00887)
 
-![](https://lh5.googleusercontent.com/LruLr6ph1A_3_0n19LK78BsqcuBAmzIFOduIAvctlJ1_B_DWEAFeMMGGW8eYO6URhyLeZMbHV7rN6oz3VPqPhpkeYDfz8ad7mjqlfIxdhIao7Z5plpCJqcVGEN5Mad5LCg=w1280)
+
+
 
 
 * Starting HBaseShell
@@ -408,8 +411,9 @@ type quit to exit hbase shell.
 To access the web interface of HBase, type the following url in the browser.
 
 http://localhost:16010
+ 
+![hbase4](https://github.com/cchantra/bigdata.github.io/assets/9667857/0a1f0a19-706f-4fc5-a434-de815bd69b9f)
 
-![](https://lh6.googleusercontent.com/o9zeTNoibyUGyEJLLVr7zIgovLp213kc5ZgJX0ONCO8tSnrhzIXElkcilXWYF5nF8BZ2VJjlUNW9T_wfKBXlaljI8OC2QwsaNj4aoG2OeOata2IczhUNokBn-reXUm_G7w=w1280)
 
 for my machine, I type the following in the web browser.
 
