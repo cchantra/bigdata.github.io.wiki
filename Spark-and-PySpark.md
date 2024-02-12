@@ -81,7 +81,7 @@ http://spark.apache.org/docs/latest/streaming-programming-guide.html
 
 http://spark.apache.org/docs/latest/mllib-guide.html
 
-Download from:
+You can download from:
 
 http://spark.apache.org/downloads.html
 
@@ -102,22 +102,19 @@ mv spark-3.1.1-bin-hadoop3.2 spark
 
 see: https://spark.apache.org/downloads.html
 
-Then, starting spark shell:
+Then, starting spark shell, call the following for a standalone spark cluster.
 
-call the following for a standalone spark cluster.
 ```
 cd spark
 
 ./bin/spark-shell
 ```
-Or
-
-Starting shell with 4 cores: (your spark-shell is in bin folder)
+Or starting shell with 4 cores: (your spark-shell is in bin folder)
 ```
  ./bin/spark-shell --master local[4]
 ```
 
-Then, it is prompted,
+Then, it is prompted as:
 
 ```console
 scala> 
@@ -130,7 +127,7 @@ Try typing,
 ```
 
 
-Create RDD
+To create RDD,
 
 ```console
 scala>  val distData = sc.parallelize(data)
@@ -143,9 +140,9 @@ scala> distData.filter(_ < 10).collect()
 ```
 
 
-Look at file scala.pdf attached. (esp. page 18-28)
+Look at file` scala.pdf` attached. (esp. page 18-28)
 
-Now try more example at
+Try more example at
 
 https://mapr.com/docs/61/Spark/Spark_GettingStarted.html
 
@@ -280,9 +277,12 @@ Attribute Information:
 
 * About current campaign:
 
-* -contact (communication type: 'cellular','telephone')
+* contact (communication type: 'cellular','telephone')
 
-* -duration (last contact duration, in seconds) Important note: the duration attribute highly affects the output target (e.g., if duration=0 then y='no'). Yet, the duration is not known before a call is performed. Also, after the end of the call y is obviously known. Thus, this input should only be included for benchmark purposes and should be discarded if the intention is to have a realistic predictive model.
+* duration (last contact duration, in seconds) 
+
+
+Important note: the duration attribute highly affects the output target (e.g., if duration=0 then y='no'). Yet, the duration is not known before a call is performed. Also, after the end of the call y is obviously known. Thus, this input should only be included for benchmark purposes and should be discarded if the intention is to have a realistic predictive model.
 
 * day (last contact day of the week)
 
@@ -322,7 +322,7 @@ scala> bankDataFrame.filter($"marital" === "single").write.json("/spark_data/res
 scala> bankDataFrame.filter($"marital" === "single").write.parquet("/spark_data/results/parquet/single")
 ```
 
-###  Answer the following questions:
+###  Answer the following questions.
 
 1. What is the age range that has the balance more than 5000?
 
@@ -363,7 +363,7 @@ object HelloWorld {
 }
 ```
 
-Save the file as − HelloWorld.scala.
+Save the file as − `HelloWorld.scala`.
 
 You have to download scala compiler that is compatible for your spark version.  See https://spark.apache.org/docs/latest/
 
@@ -384,98 +384,32 @@ or for a four core local machine
 ```
 MASTER=local[4] ./bin/pyspark
 ```
-# References
-
-Installation and test
-
-(http://blog.prabeeshk.com/blog/2014/10/31/install-apache-spark-on-ubuntu-14-dot-04/)
-
-Testing
-
-http://spark.apache.org/docs/1.1.1/quick-start.html
-
-More about Spark API
-
-http://spark.apache.org/docs/1.1.1/programming-guide.html#linking-with-spark
-
-Basic Tutorial about Scala
-
-http://www.scala-lang.org/old/node/166.html
-
-https://www.cs.helsinki.fi/u/lagerspe/courses/scala.pdf
-
-http://www.tutorialspoint.com/scala/
-
-https://www.safaribooksonline.com/library/view/scala-cookbook/9781449340292/ch11s23.html
 
 
-[Spark Programming: Scala, python, java](http://goog_309746744/)
 
-[About Tool: sbt](http://goog_309746744/)
 
-[SBT is the Simple Build Tool for Scala: http://www.scala-sbt.org/](http://goog_309746744/)
+run spark with python
 
-[Install it.](http://goog_309746744/)
+say I copy RELEASE to hdfs first. 
 
- 
+```
+hdfs dfs -put RELEASE  
+```
 
-[Then,](http://goog_309746744/)
+create file
+```
+"""SimpleApp.py"""
+from pyspark import SparkContext 
 
-[build/run a JAR using Scala + SBT](http://goog_309746744/)
+logFile = "hdfs://localhost:9000/RELEASE"  # Should be some file on your hdfs system 
+sc = SparkContext("local", "Simple App") 
+logData = sc.textFile(logFile).cache()  
+numAs = logData.filter(lambda s: 'a' in s).count() 
+numBs = logData.filter(lambda s: 'b' in s).count()  
+print("Lines with a: %i, lines with b: %i" % (numAs, numBs))
+```
 
-[---](http://goog_309746744/)
-
-[ Writing programs:](http://goog_309746744/)
-
-[ ===SimpleApp.scala](http://goog_309746744/)
-
-[ import org.apache.spark.sql.SparkSession](http://goog_309746744/)
-
-[object SimpleApp {](http://goog_309746744/)
-
- [ def main(args: Array[String]) {](http://goog_309746744/)
-
-   [ val logFile = "YOUR_SPARK_HOME/README.md" // Should be some file on your system](http://goog_309746744/)
-
-   [ val spark = SparkSession.builder.appName("Simple Application").getOrCreate()](http://goog_309746744/)
-
-   [ val logData = spark.read.textFile(logFile).cache()](http://goog_309746744/)
-
-   [ val numAs = logData.filter(line => line.contains("a")).count()](http://goog_309746744/)
-
-   [ val numBs = logData.filter(line => line.contains("b")).count()](http://goog_309746744/)
-
-   [ println(s"Lines with a: $numAs, Lines with b: $numBs")](http://goog_309746744/)
-
-   [ spark.stop()](http://goog_309746744/)
-
- [ }](http://goog_309746744/)
-
-[}](http://goog_309746744/)
-
-[====](http://goog_309746744/)
-
- [ simple.sbt contains:](http://goog_309746744/)
-
-name := "Simple Project"  version := "1.0"  scalaVersion := "2.12.10"  libraryDependencies += "org.apache.spark" %% "spark-sql" % "2.4.5"
-
-# Your directory layout should look like this$ find . . ./simple.sbt ./src ./src/main ./src/main/scala ./src/main/scala/SimpleApp.scala  # Package a jar containing your application$ sbt package ... [info] Packaging {..}/{..}/target/scala-2.12/simple-project_2.11-1.0.jar  # Use spark-submit to run your application$ YOUR_SPARK_HOME/bin/spark-submit \   --class "SimpleApp" \   --master local[4] \   target/scala-2.12/simple-project_2.12-1.0.jar ... Lines with a: 46, Lines with b: 23
-
- 
-
-[Or spark with python](http://goog_309746744/)
-
-[====python](http://goog_309746744/)
-
-[say I copy RELEASE to hdfs first.](http://goog_309746744/)
-
-[$hdfs dfs -put RELEASE /](http://goog_309746744/)
-
-["""SimpleApp.py"""from pyspark import SparkContext](http://goog_309746744/)
-
-logFile = "hdfs://localhost:9000/RELEASE"  # Should be some file on your hdfs system sc = SparkContext("local", "Simple App") logData = sc.textFile(logFile).cache()  numAs = logData.filter(lambda s: 'a' in s).count() numBs = logData.filter(lambda s: 'b' in s).count()  print("Lines with a: %i, lines with b: %i" % (numAs, numBs))
-
-# Use spark-submit to run your application
+Use spark-submit to run your application
 
 
 ```
@@ -492,7 +426,7 @@ Using Spark's default log4j profile: org/apache/spark/log4j-defaults.properties 
 
 https://stackoverflow.com/questions/25193488/how-to-turn-off-info-logging-in-spark
 
-For java.
+For java,
 
 Create file containing the following
 
@@ -538,6 +472,7 @@ public class SimpleApp {
 
 Create pom.xml
 
+```
 <project>  
  <groupId>edu.berkeley</groupId>  
  <artifactId>simple-project</artifactId>   
@@ -555,9 +490,9 @@ Create pom.xml
 </dependency>   
 </dependencies> 
 </project>
+```
 
-
-create and lay./src/main/java/ according to mvn structure.
+create  ./src/main/java/ according to mvn structure.
 ```
  find ../pom.xml ./src ./src/main ./src/main/java ./src/main/java/SimpleApp.java
 ```
@@ -666,9 +601,7 @@ latest: 1
 
  
 
-More examples: 
-See
-examples/src/main/scala/org/apache/spark/examples/SparkKMeans.scala
+More examples:  see file `examples/src/main/scala/org/apache/spark/examples/SparkKMeans.scala`
 
 ```
  cp data/mllib/kmeans_data.txt  .
@@ -679,3 +612,29 @@ examples/src/main/scala/org/apache/spark/examples/SparkKMeans.scala
 
 ./bin/run-example SparkPageRank pagerank_data.txt 10 local
 ```
+
+
+# References
+
+Installation and test
+
+(http://blog.prabeeshk.com/blog/2014/10/31/install-apache-spark-on-ubuntu-14-dot-04/)
+
+Testing
+
+http://spark.apache.org/docs/1.1.1/quick-start.html
+
+More about Spark API
+
+http://spark.apache.org/docs/1.1.1/programming-guide.html#linking-with-spark
+
+Basic Tutorial about Scala
+
+http://www.scala-lang.org/old/node/166.html
+
+https://www.cs.helsinki.fi/u/lagerspe/courses/scala.pdf
+
+http://www.tutorialspoint.com/scala/
+
+https://www.safaribooksonline.com/library/view/scala-cookbook/9781449340292/ch11s23.html
+
