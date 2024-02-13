@@ -858,10 +858,18 @@ Try to make useful query from it.
 https://github.com/cchantra/bigdata.github.io/tree/master/hbase
 
 
-# Try happybase
+
+# Try happybase  
+
+
+To create and scan table
+
+[Notebook2](https://drive.google.com/file/d/1lDAXdpGaFCcV2p2JorgNGetUBRL32v_N/view?usp=sharing)
+
+
+To import data from csv
 
 [Notebook](https://colab.research.google.com/drive/10WfgPh0K2beql-7UpWiocizdW64AAUA8#scrollTo=metallic-productivity)
-[Notebook2](https://drive.google.com/file/d/1lDAXdpGaFCcV2p2JorgNGetUBRL32v_N/view?usp=sharing)
 
 # References
 
