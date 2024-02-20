@@ -36,9 +36,9 @@ mkdir myscripts
 
  cd myscripts
 
- wget https://raw.githubusercontent.com/rohitsden/pig-tutorial/master/movies_data.csv
+ wget  https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/pig/movies_data.csv
 
- wget https://raw.githubusercontent.com/rohitsden/pig-tutorial/master/movies_with_duplicates.csv 
+ wget  https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/pig/movies_with_duplicates.csv
 ```
 # Start Pig
 
