@@ -53,7 +53,7 @@ grunt>REGISTER '/home/hadoop/pig/myscripts/my_udfs.py' using jython as my_specia
 # load data 
 ** data must be in hdfs **
 ```
-grunt>users = LOAD 'hdts://localhost:9000/demo2.txt' AS (name: chararray);
+grunt>users = LOAD 'hdfs://localhost:9000/demo2.txt' AS (name: chararray);
 grunt>dump users
 
 Counters:
