@@ -172,7 +172,8 @@ grunt>
 type
 
 ```
- movies_greater_than_four = FILTER movies BY (float)rating>4.0; grunt> DUMP movies_greater_than_four;
+ movies_greater_than_four = FILTER movies BY (float)rating>4.0; 
+ DUMP movies_greater_than_four;
 ```
 
 The above statements filters the alias movies and store the results in a new alias movies_greater_than_four. The movies_greater_than_four alias will have only records of movies where the rating is greater than 4.
@@ -288,7 +289,9 @@ You can check the result by dumping the count_by_year relation on the screen.
 
 We know in advance that the total number of movies in the data set is 49590. We can check to see if our GROUP operation is correct by verify the total of the COUNT field. If the sum of the count field is 49590 we can be confident that our grouping has worked correctly.
 
- `group_all = GROUP count_by_year ALL; grunt> sum_all = FOREACH group_all GENERATE SUM(count_by_year.$1);` 
+ ```   group_all = GROUP count_by_year ALL; 
+  sum_all = FOREACH group_all GENERATE SUM(count_by_year.$1);
+```
 
  `DUMP sum_all;`
 
