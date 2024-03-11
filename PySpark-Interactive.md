@@ -548,7 +548,7 @@ Managing text example:
 Download some text file
 
 ```
- wget https://www.cpe.ku.ac.th/~cnc/sample.txt
+ wget https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/spark/sample.txt
 
 hdfs dfs -put sample.txt  /user1/
 
