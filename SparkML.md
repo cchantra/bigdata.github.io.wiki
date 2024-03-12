@@ -4,7 +4,7 @@ we use dataset from kaggle (bank.csv)
 
 https://www.kaggle.com/rouseguy/bankbalanced/version/1
 ```
-wget   https://www.cpe.ku.ac.th/~cnc/bank.csv
+wget   https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/spark/bank.csv
 ```
 
 run to copy bank.csv to hdfs  or local
@@ -118,7 +118,7 @@ df.printSchema()
 The code is on github to follow. Or get it from 
 
 ```
-wget  https://www.cpe.ku.ac.th/~cnc/test-pyspark-ml.ipynb
+wget   https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/spark/test-pyspark-ml.ipynb
 ```
 Open it in juypter notebook. Change the location of bank.csv in your hdfs. Run each cell. Don't forget to install pandas.
 
