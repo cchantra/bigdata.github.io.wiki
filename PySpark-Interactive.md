@@ -321,7 +321,9 @@ NOTE:
 
 Download  MySQL jar which would have all the classes to connect to a MySQL database.
 
-Download it from[ http://www.java2s.com/Code/JarDownload/mysql/mysql.jar.zip](http://www.java2s.com/Code/JarDownload/mysql/mysql.jar.zip) and decompress the zip file.
+Download it from[ http://www.java2s.com/Code/JarDownload/mysql/mysql.jar.zip](http://www.java2s.com/Code/JarDownload/mysql/mysql.jar.zip) and decompress the zip file.  (this one is driver for MySQL 5.x)
+for MySQL other version see [mysql jdbc driver](https://dev.mysql.com/downloads/connector/j/?os=26)
+
 
 or official site (make sure you select version 5.x>
 
