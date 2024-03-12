@@ -99,6 +99,8 @@ Then open the jupyter notebook with python3 kernel
 
 <img width="1127" alt="Screen Shot 2567-03-12 at 10 07 35" src="https://github.com/cchantra/bigdata.github.io/assets/9667857/5236dc2d-9437-4706-937e-e5106f8e3c4d">
 
+# Try the dataset
+
 copy the following code into it. Click run button.
 
 ```
