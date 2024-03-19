@@ -183,9 +183,8 @@ Next run spark streaming from twitter.
 Get starter files:
 
 ```
-wget  https://www.cpe.ku.ac.th/~cnc/spark.ipynb
-
-wget  https://www.cpe.ku.ac.th/~cnc/twitter_spark.py
+wget  https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/spark/spark.ipynb
+wget  https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/spark/twitter_spark.py
 ```
 
 # Testing with twitter API
