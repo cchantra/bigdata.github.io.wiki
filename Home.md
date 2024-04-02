@@ -1,8 +1,10 @@
 Welcome to the bigdata.github.io wiki!
+![240px-KU_SubLogo](https://github.com/cchantra/bigdata.github.io/assets/9667857/89254c9b-faef-46f0-bbd7-50a92c500e71)
+
 
 This page follows the course : [Big data platform](https://sites.google.com/view/bigdatafall2021/home) at Kasetsart University.
 
-Syllabus and materials
+# Syllabus and materials
 
 0. What is big data?  [intro slide](https://drive.google.com/open?id=11HEskR7INleqvJ-j8PFkCnmLAr_Xi4zm) [ecosystem](https://drive.google.com/open?id=1iO8LLldpXMW9flKu2KReJUL2Z2AL4IsV)   [<video lecture>](https://youtu.be/XLgN9u0HpPw)    
 1. Introduction to  HDFS and Hadoop ecosystem 
