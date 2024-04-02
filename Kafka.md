@@ -136,7 +136,7 @@ kafkaStream = KafkaUtils.createStream(streamingContext, \
 To list all available topic
 
 ```console
-bin/kafka-topics.sh --list --zookeeper localhost:2181
+bin/kafka-topics.sh --list   --bootstrap-server  localhost:2181
 
 test
 ```
@@ -146,7 +146,7 @@ test
 at another terminal
 
 ```console
-bin/kafka-console-producer.sh --broker-list localhost:9092 --topic test
+bin/kafka-console-producer.sh  --bootstrap-server  localhost:9092 --topic test
 
 >Hello
 
@@ -252,3 +252,4 @@ http://www.kafkatool.com/download.html
 # References:
 
 https://gist.github.com/rmoff/fb033086b285655ffe7f9ff0582dedbf
+https://www.conduktor.io/kafka/kafka-topics-cli-tutorial/
