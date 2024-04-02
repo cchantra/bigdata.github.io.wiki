@@ -233,21 +233,18 @@ pip3 install bs4 --user
 
 you can download python notebook file:
 
+```
 wget  https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/kafka/test_kafka_prod_consumer_new.ipynb
 
 wget  https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/kafka/test_kafka_producer_new.ipynb
-
+```
 Open in jupyter notebook
 
-Open jupyer notebook
- and open test_kafka_producer.ipynb 
-
+Open jupyer notebook and open test_kafka_producer.ipynb 
+and test_kafka_producer_consumer.ipynb 
+ on your webbrowser  
  
- and test_kafka_producer_consumer.ipynb 
- on your webbrowser (localhost:8889)
-
- 
-you can try to download monitoring tool for kafka: e.g.
+Optional: you can try to download monitoring tool for kafka: e.g.
 
 http://www.kafkatool.com/download.html
 
