@@ -1,6 +1,5 @@
 Welcome to the bigdata.github.io wiki!
 
-<img width="100" alt="chantana_logo" src="https://github.com/cchantra/bigdata.github.io/assets/9667857/89254c9b-faef-46f0-bbd7-50a92c500e71">
 
 This page follows the course : [Big data platform](https://sites.google.com/view/bigdatafall2021/home) at Kasetsart University.
  
