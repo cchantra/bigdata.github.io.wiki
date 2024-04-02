@@ -1,4 +1,5 @@
 Apache Kafka is an open-source stream-processing software platform developed by the Apache Software Foundation, written in Scala and Java. It provides highly valuable for enterprise infrastructures to process streaming data.
+Kafka is a scalable, fault-tolerant, publish-subscribe messaging system that enables you to build distributed applications.
 
 <img width="420" alt="Screen Shot 2567-03-25 at 21 38 49" src="https://github.com/cchantra/bigdata.github.io/assets/9667857/0d126470-5bbc-4095-97ea-76947a81ddf8">
 
@@ -207,8 +208,49 @@ cd  kafka
 
 bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test --from-beginning
 ```
+ 
+<img width="902" alt="Screen Shot 2567-04-02 at 06 09 23" src="https://github.com/cchantra/bigdata.github.io/assets/9667857/e50f6b4d-1a83-4b2e-9631-eec0138bd031">
+
+4. Consider python : Recipe alert system.
+
+<img width="910" alt="Screen Shot 2567-04-02 at 06 09 29" src="https://github.com/cchantra/bigdata.github.io/assets/9667857/ef45be0c-9d0a-4785-9aec-5b7a09ad4f9a">
+
+
+Note: 
+
+The length of Kafka topic name should not exceed 249.
+
+
+install kafka python
+
+```
+pip3 install -U kafka-python
+
+pip3 install lxml --user
+
+pip3 install bs4 --user
+```
+
+you can download python notebook file:
+
+wget  https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/kafka/test_kafka_prod_consumer_new.ipynb
+
+wget  https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/kafka/test_kafka_producer_new.ipynb
+
+Open in jupyter notebook
+
+Open jupyer notebook
+ and open test_kafka_producer.ipynb 
 
  
+ and test_kafka_producer_consumer.ipynb 
+ on your webbrowser (localhost:8889)
+
+ 
+you can try to download monitoring tool for kafka: e.g.
+
+http://www.kafkatool.com/download.html
+
 
 # References:
 
