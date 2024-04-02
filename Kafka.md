@@ -101,11 +101,17 @@ bin/zookeeper-server-start.sh config/zookeeper.properties
 ```
  
 
-Then, Start kafka:
+Then, Start kafka on another console:
 
 ```console
 bin/kafka-server-start.sh config/server.properties
 ```
+
+Note: If you get an error about "no such method" on zookeeper,
+it is likely that zookeeper library in kafka/lib folder is not in your classpath.
+You may have zookeeper (jar) library from previous installation (either hive/lib or hadoop/common/lib), check your classpath variable 
+and make sure there is no zookeeper jar in your classpath. 
+
 
 # Test installation
 
