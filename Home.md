@@ -127,7 +127,8 @@ Elasticsearch, Filebeat, Logstash, Kibana
 
 Their connectivity to Spark, and Kafka
 
-ELK Stack  install 
+ 
+* [Installation](https://github.com/cchantra/bigdata.github.io/wiki/ElasticSearch)
 
 * [Video lecture (May1,2020)](https://youtu.be/Zt8F0t_vbYw)
 
@@ -138,6 +139,8 @@ ELK Stack  install
 * [slide](https://docs.google.com/presentation/d/1gCdkT4s2KC01QcRUYIfd9WStECMuNDl1/edit?usp=sharing&ouid=114529336130980649026&rtpof=true&sd=true)
 
 * [installation guide](https://docs.google.com/document/d/1F6ml8VN-rM7FxbO0X_leyrQixDRq_v8NVbxcxtowDE4/edit?usp=sharing)
+
+
 
 * [Elastic & Kibana cluster setup](https://docs.google.com/document/d/1CpEH0sn63ncHAik7muH_13WJaJGr_sgY9yYvo2xiNBo/edit?usp=sharing) 
 
