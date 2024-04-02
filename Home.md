@@ -134,19 +134,21 @@ Their connectivity to Spark, and Kafka
 
 * [Video lecture 2019](https://youtu.be/sfjyCUqx17Q) 
 
-* [filebeat logstash elastic kibana](https://youtu.be/NNbIMApDE-M) 
+* [filebeat logstash elastic kibana demo](https://youtu.be/NNbIMApDE-M) 
 
 * [slide](https://docs.google.com/presentation/d/1gCdkT4s2KC01QcRUYIfd9WStECMuNDl1/edit?usp=sharing&ouid=114529336130980649026&rtpof=true&sd=true)
 
-* [installation guide](https://docs.google.com/document/d/1F6ml8VN-rM7FxbO0X_leyrQixDRq_v8NVbxcxtowDE4/edit?usp=sharing)
+* [installation guide (doc)](https://docs.google.com/document/d/1F6ml8VN-rM7FxbO0X_leyrQixDRq_v8NVbxcxtowDE4/edit?usp=sharing)
 
+* [Elastic & Kibana cluster setup (optinal)](https://docs.google.com/document/d/1CpEH0sn63ncHAik7muH_13WJaJGr_sgY9yYvo2xiNBo/edit?usp=sharing) 
 
+* [video](https://youtu.be/f85hK7Pu6hA)
 
-* [Elastic & Kibana cluster setup](https://docs.google.com/document/d/1CpEH0sn63ncHAik7muH_13WJaJGr_sgY9yYvo2xiNBo/edit?usp=sharing) 
+* [ngrok colab](https://colab.research.google.com/drive/1i1i_tXR9xGC3bv4X2XC4AIFdmkAQG1hi?usp=drive_link)
 
-* [(video)](https://youtu.be/f85hK7Pu6hA)
+Alternative 
 
-Alternative https://opensearch.org/downloads.html
+https://opensearch.org/downloads.html
 
 
 
