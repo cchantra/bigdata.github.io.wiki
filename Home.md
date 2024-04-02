@@ -79,36 +79,50 @@ Pig:
 * [pig udf demo](https://youtu.be/Q9_iwD27-9g)
 
 4. Spark Ecosystem: Pyspark, SparkML, Streaming with Spark, GraphFrame
-[spark](https://sites.google.com/a/ku.th/big-data/home/spark)  [<video lecture> < video demo>](https://youtu.be/Nh04AWq74RM)
- <youtube demo (spark3.0)>
-Current version is [at official page.](https://spark.apache.org/docs/latest/api/python/index.html)
-[pyspark installation guide](https://sites.google.com/view/big-data-tools/pyspark?authuser=0)
-[<youtube pyspark>](https://youtu.be/H05mDB_vWRQ)
-[Spark cluster setup (assume you have hdfs)](https://docs.google.com/document/d/1EAYNfY6BAuXEi5_K14U1NRwKeNZjirg4DTmZSIXTbKo/edit?usp=sharing)
+ 
+* [spark RDD](https://github.com/cchantra/bigdata.github.io/wiki/Spark-and-PySpark)  video lecture  and demo
+* [spark 3.0 demo](https://youtu.be/Nh04AWq74RM)
+
+Current version is 
+[at official page.](https://spark.apache.org/docs/latest/api/python/index.html)
+
+* [pyspark installation guide](https://github.com/cchantra/bigdata.github.io/wiki/PySpark-Interactive)
+* [pyspark demo](https://youtu.be/H05mDB_vWRQ)
+* [Spark cluster setup (assume you have hdfs)](https://docs.google.com/document/d/1EAYNfY6BAuXEi5_K14U1NRwKeNZjirg4DTmZSIXTbKo/edit?usp=sharing)
+
 GraphX
- [GraphX pyspark](https://sites.google.com/view/big-data-tools/graphframe-pyspark?authuser=0) 
- [<youtube graphx>](https://youtu.be/Vb9TlCCRj5M)
-Notebook Demo 
+
+*  [GraphX pyspark](https://github.com/cchantra/bigdata.github.io/wiki/GraphFrame--PySpark) 
+*  [graphx demo](https://youtu.be/Vb9TlCCRj5M)
+*  [Jupyter noteboox graphx](https://drive.google.com/file/d/1SY_5AcQVeve37MBIznn6G964PX9B_e2S/view?usp=sharing) 
 
 SparkML
- [spark ML](https://sites.google.com/view/big-data-tools/sparkml?authuser=0)
-  [spark streaming](https://sites.google.com/view/big-data-tools/spark-streaming?authuser=0)
-  [<youtube setup jupyter>](https://youtu.be/87r3ayBsHq8)
-  [<youtube demo both ML& stream>](https://youtu.be/auL19C-9YW4)
-
+*  [spark ML](https://github.com/cchantra/bigdata.github.io/wiki/SparkML)
+*   [spark streaming](https://github.com/cchantra/bigdata.github.io/wiki/Spark-Streaming)
+*   [youtube setup jupyter](https://youtu.be/87r3ayBsHq8)
+*   [youtube spark ML streaming](https://youtu.be/auL19C-9YW4)
 
 5.  Messaging service with Kafka 
 (optional MQTT & Python)
+ 
+* [Kafka intro & install](https://github.com/cchantra/bigdata.github.io/wiki/Kafka)
+* [lecture kafka youtube](https://youtu.be/8R2TlURcSQg) 
+* [kafka demo](https://youtu.be/uY_9zMB40L0) 
 
-[<Kafka intro>](https://sites.google.com/view/big-data-tools/kafka?authuser=0) [<lecture youtube>](https://youtu.be/8R2TlURcSQg) [<demo>](https://youtu.be/uY_9zMB40L0) 
-streaming Twitter  with kafka  [<lecture youtube>](https://youtu.be/E8QGPsrKilk) [demo](https://youtu.be/5WcV11AxA2k)>
-[Installation guide](https://docs.google.com/document/d/1_M73KqHKJwkxUPBl0uHuz2UstsSBWwsvSe8b8KMRlMM/edit?usp=sharing)
-A full running system at this point **
-should have
+streaming Twitter  with kafka 
+
+* [Kafka Spark demo](https://youtu.be/E8QGPsrKilk) 
+* [twitter kafka demo](https://youtu.be/5WcV11AxA2k)
+* [Kafka cluster Installation guide](https://docs.google.com/document/d/1_M73KqHKJwkxUPBl0uHuz2UstsSBWwsvSe8b8KMRlMM/edit?usp=sharing)
+
+** A full running system at this point **
+
+you should have
 hdfs, hive, hbase, kafka
 
 
 6. Elasticsearch ecosystem  (ELK)
+
 Elasticsearch, Filebeat, Logstash, Kibana
 Their connectivity to Spark, and Kafka
 ELK Stack  install 
