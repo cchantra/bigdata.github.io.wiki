@@ -162,11 +162,11 @@ for log.dirs variable
 
  
 
---see the log.dirs contents:
+--see the log.dirs contents: (Note: log location might be differed)
 
  
 ```
-ls /usr/local/var/lib/kafka-logs/test-0/
+ls /tmp/kafka-logs/test-0/
 ```
 
 00000000000000000000.index 00000000000000000000.timeindex leader-epoch-checkpoint
@@ -178,7 +178,7 @@ ls /usr/local/var/lib/kafka-logs/test-0/
 
 ```
 
-vi   /usr/local/var/lib/kafka-logs/test-0/00000000000000000000.log
+vi   /tmp/kafka-logs/test-0/00000000000000000000.log
 ```
 
 --Kafka provides a utility that lets you examine each incoming message.
@@ -253,3 +253,4 @@ http://www.kafkatool.com/download.html
 
 https://gist.github.com/rmoff/fb033086b285655ffe7f9ff0582dedbf
 https://www.conduktor.io/kafka/kafka-topics-cli-tutorial/
+https://kafka.apache.org/quickstart
