@@ -7,44 +7,76 @@ This page follows the course : [Big data platform](https://sites.google.com/view
 
 # Syllabus and materials
 
-0. What is big data?  [intro slide](https://drive.google.com/open?id=11HEskR7INleqvJ-j8PFkCnmLAr_Xi4zm) [ecosystem](https://drive.google.com/open?id=1iO8LLldpXMW9flKu2KReJUL2Z2AL4IsV)   [<video lecture>](https://youtu.be/XLgN9u0HpPw)    
+0. What is big data?  
+* [intro slide](https://drive.google.com/open?id=11HEskR7INleqvJ-j8PFkCnmLAr_Xi4zm) 
+* [ecosystem](https://drive.google.com/open?id=1iO8LLldpXMW9flKu2KReJUL2Z2AL4IsV)   
+* [video lecture](https://youtu.be/XLgN9u0HpPw)    
+
 1. Introduction to  HDFS and Hadoop ecosystem 
-  Hadoop installation guide single node 
-[(old material )](https://sites.google.com/view/bigdatafall2021/hadoop-installation)
-HDFS commands cheat sheet [(1)](https://github.com/san089/Cloudera_Material/blob/master/hadoop-hdfs-commands-cheatsheet.pdf)[ (2)](https://sites.google.com/view/bigdatafall2021/hadoop-commands)
-[demo link](https://youtu.be/6xYVaLEz2I0)
+
+ 
+* [Hadoop installation single node](https://docs.google.com/document/d/1L2XFx3BJYri5lAu-CB8pBJn6TsiLPrgfKVx7KYHtSsU/edit?usp=drive_link)
+
+* [(old material )](https://sites.google.com/view/bigdatafall2021/hadoop-installation)
+
+* HDFS commands cheat sheet
+  *    [(1)](https://github.com/san089/Cloudera_Material/blob/master/hadoop-hdfs-commands-cheatsheet.pdf)[ (2)](https://sites.google.com/view/bigdatafall2021/hadoop-commands)
+
+*  [demo link](https://youtu.be/6xYVaLEz2I0)
 
 2.  MapReduce  Concepts and Wordcount program
-[<slide wordcount>](https://docs.google.com/presentation/d/16bn4wxOjF1Kr3ZuSs28c1rNSXaiUNjn2/edit?usp=drive_link&ouid=114529336130980649026&rtpof=true&sd=true) [<video lecture>](https://youtu.be/-0VJRTx-pNE) 
---running setup hadoop either using from scratch or cloudera, running hadoop wordcount  [<slide>](https://drive.google.com/open?id=16bn4wxOjF1Kr3ZuSs28c1rNSXaiUNjn2)
-[installation guide multinode](https://docs.google.com/document/d/1dVhv6JMD0Qn7hLMM4HS0GXaLktS14NtyRziyZonktQ8/edit?usp=drive_link) <optional>
-[Example installation and runs](https://sites.google.com/view/bigdatafall2021/wordcount-example)
-https://youtu.be/wb94F6-Op0A
-[python mapreduce](https://sites.google.com/view/bigdatafall2021/python-map-reduce)
+* [slide wordcount](https://docs.google.com/presentation/d/16bn4wxOjF1Kr3ZuSs28c1rNSXaiUNjn2/edit?usp=drive_link&ouid=114529336130980649026&rtpof=true&sd=true) 
+* [video lecture](https://youtu.be/-0VJRTx-pNE) 
+
+
+* [installation guide multinode](https://docs.google.com/document/d/1dVhv6JMD0Qn7hLMM4HS0GXaLktS14NtyRziyZonktQ8/edit?usp=drive_link) 
+
+* [Example installation and runs](https://sites.google.com/view/bigdatafall2021/wordcount-example)
+
+* [python mapreduce](https://sites.google.com/view/bigdatafall2021/python-map-reduce)
 
 3.    Data store Example on HDFS,  Hive , HBase, Pig   
 
-<[hive ](https://docs.google.com/document/d/1MTirS6RWweo0RuFpjrEy21UUgzaA_lZmiiGB7JdoeCM/edit?usp=drive_link)  [hbase ](https://docs.google.com/document/d/1j_Z0o0nfqMeKieBGNLv4AZKrdhfd5bJ9IogPPWCpQAA/edit?usp=sharing)[pig ](https://docs.google.com/document/d/1dzBhB_gLOWQNy7u0p92MgQsxi3IMQxO8P8LuL3HAB0A/edit?usp=drive_link) [lecture hive,pig](https://docs.google.com/presentation/d/11Vig9fLCl7KxWEMk36TkNwUnfwacu2WV/edit?usp=drive_link&ouid=114529336130980649026&rtpof=true&sd=true) [lecture-hbase](https://docs.google.com/presentation/d/0B2hAew2Qw4bHWnFEZ0lpeXMtQkk/edit?usp=drive_link&ouid=114529336130980649026&resourcekey=0-ROMbkpSe01OZGXrWc07BeQ&rtpof=true&sd=true)> <[hbase video lecture](https://youtu.be/cPXsnzm-zZA)> [<hive_pig_video>](https://youtu.be/ohBRkQdoILk)  
-[hive beeline](https://github.com/cchantra/bigdata.github.io/wiki/Pyhive-Beeline) 
-[<pyhive_pyarrow>](https://docs.google.com/document/d/1Y6RCleBFEFUMFueSr5ZLh3oxAHPQ52fZ1WT3g7hgWCY/edit?usp=sharing)  
-[<happybase>](https://drive.google.com/file/d/1lDAXdpGaFCcV2p2JorgNGetUBRL32v_N/view?usp=sharing)
-[<parquet>](https://docs.google.com/document/d/1TRNJtFMwbHrq2tcqx_yw6e8G8mOUaWCs6qSGV4t64Ww/edit?usp=drive_link)
-[<pig udf>](https://docs.google.com/document/d/12GUjmowSwM9eO_ViKPyF95w-KAhEo6qlbcC9RGKutAM/edit?usp=sharing)
-[youtube demo](https://youtu.be/nkK1kA2GMss)
-[youtube install](https://youtu.be/tkCyWV4f_Zo)  [demo](https://youtu.be/6iB94rkGCXY)[ query demo](https://youtu.be/_EdffPu3UGE)
+Installation:
+ 
+* [hive ](https://docs.google.com/document/d/1MTirS6RWweo0RuFpjrEy21UUgzaA_lZmiiGB7JdoeCM/edit?usp=drive_link) 
+* [Hbase](https://docs.google.com/document/d/1j_Z0o0nfqMeKieBGNLv4AZKrdhfd5bJ9IogPPWCpQAA/edit)
+* [pig](https://docs.google.com/document/d/1dzBhB_gLOWQNy7u0p92MgQsxi3IMQxO8P8LuL3HAB0A/edit?usp=drive_link)
+
+Lecture:
+* [Hive andd pig](https://docs.google.com/presentation/d/11Vig9fLCl7KxWEMk36TkNwUnfwacu2WV/edit?usp=drive_link&ouid=114529336130980649026&rtpof=true&sd=true) 
+* [hbase](https://docs.google.com/presentation/d/0B2hAew2Qw4bHWnFEZ0lpeXMtQkk/edit?usp=drive_link&ouid=114529336130980649026&resourcekey=0-ROMbkpSe01OZGXrWc07BeQ&rtpof=true&sd=true) 
+
+Video : 
+* [HBase](https://youtu.be/cPXsnzm-zZA) 
+* [hive and pig](https://youtu.be/ohBRkQdoILk) 
+
+
+Tools:
+
+* [hive beeline](https://github.com/cchantra/bigdata.github.io/wiki/Pyhive-Beeline)
+* [pyhive_pyarrow notebook](https://colab.research.google.com/drive/1cMD2EXq7jdqf7pu7MvPrlirknzYNJtio)  
+* [happybase](https://github.com/cchantra/bigdata.github.io/wiki/HBase#try-happybase)
+* [parquet intro](https://docs.google.com/document/d/1TRNJtFMwbHrq2tcqx_yw6e8G8mOUaWCs6qSGV4t64Ww/edit?usp=drive_link)  [notebook1](https://colab.research.google.com/drive/1Xb16czix106MEhjS37l0B4kTQ2WFx7ob)  notebook2
+*  [pig udf](https://github.com/cchantra/bigdata.github.io/wiki/Pig-UDF)
+* [pyhive demo](https://youtu.be/nkK1kA2GMss)
+* [hive install](https://youtu.be/tkCyWV4f_Zo)  [demo](https://youtu.be/6iB94rkGCXY)[ query demo](https://youtu.be/_EdffPu3UGE)
 
 Hive SQL Command Reference:
-https://cwiki.apache.org/confluence/display/Hive/LanguageManual
-https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DDL
+
+* https://cwiki.apache.org/confluence/display/Hive/LanguageManual
+*  https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DDL
 
 Hbase:
-[Installation guide](https://sites.google.com/view/big-data-tools/big-data-platform-and-processing-tool-part/hbase)  
-[youtube demo](https://youtu.be/bW6jIiEcAN0)  
+Installation guide  
+* [hbase demo](https://youtu.be/bW6jIiEcAN0)  
+
 Pig:
-[Installation guide](https://sites.google.com/view/bigdatafall2021/pig-lation) 
-<[youtube demo](https://youtu.be/dr3SttsmuyU)>
-https://sites.google.com/a/ku.th/big-data/pig-udf-python .
- <[youtube demo](https://youtu.be/Q9_iwD27-9g)>
+
+* [Pig Installation guide](https://github.com/cchantra/bigdata.github.io/wiki/Pig) 
+* [pig demo](https://youtu.be/dr3SttsmuyU)
+* [PigUDF installation](https://github.com/cchantra/bigdata.github.io/wiki/Pig-UDF) 
+* [pig udf demo](https://youtu.be/Q9_iwD27-9g)
 
 4. Spark Ecosystem: Pyspark, SparkML, Streaming with Spark, GraphFrame
 [spark](https://sites.google.com/a/ku.th/big-data/home/spark)  [<video lecture> < video demo>](https://youtu.be/Nh04AWq74RM)
