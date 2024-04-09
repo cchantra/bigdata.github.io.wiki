@@ -49,11 +49,14 @@ Number of consumers is higher than number of topic partitions, then partition an
 <img width="505" alt="Screen Shot 2567-03-25 at 21 42 21" src="https://github.com/cchantra/bigdata.github.io/assets/9667857/591ce09a-acd7-4985-b5bf-7f18d5540916">
 
 
+
 Source: https://stackoverflow.com/questions/38024514/understanding-kafka-topics-and-partitions
 
 To run it: start zookeeper, start kafka server
 
  
+<img width="834" alt="Screen Shot 2567-04-09 at 16 32 15" src="https://github.com/cchantra/bigdata.github.io/assets/9667857/45fc2082-d69f-45ed-b688-78e2e4a0d98d">
+
 
 
 
