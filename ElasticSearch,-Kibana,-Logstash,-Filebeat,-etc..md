@@ -320,8 +320,11 @@ MySQL => Databases => Tables => Columns/Rows
 Elasticsearch => Indices => Types => Documents with Properties
 
 Other key concepts of Elasticsearch are replicas and shards, the mechanism Elasticsearch uses to distribute data around the cluster. Elasticsearch implements a clustered architecture that uses sharding to distribute data across multiple nodes, and replication to provide high availability.
+
 The index is a logical namespace which maps to one or more primary shards and can have zero or more replica shards. A shard is a Lucene index and that an Elasticsearch index is a collection of shards. Our application talks to an index, and Elasticsearch routes our requests to the appropriate shards.
+
 The smallest index we can have is one with a single shard. This setup may be small, but it may serve our current needs and is cheap to run. Suppose that our cluster consists of one node, and in our cluster we have one index, which has only one shard: an index with one primary shard and zero replica shards.
+
 Follow the instruction in: https://stackify.com/elasticsearch-tutorial/
 
 
@@ -551,7 +554,9 @@ bin/logstash -e 'input { stdin { } } output { stdout {} }'
 ```
 
 Flag -e  enables you to specify a configuration directly from the command line.
+
 After starting Logstash, wait until you see "Pipeline main started
+
 Pipelines running {:count=>1, :running_pipelines=>[:main], :non_running_pipelines=>[]}..."
 
 
@@ -575,8 +580,10 @@ Exit Logstash by issuing a CTRL-D command in the shell where Logstash is running
 
 create  Logstash pipeline that uses Filebeat to take Apache web logs as input, parses those logs to create specific, named fields from the logs, and writes the parsed data to an Elasticsearch cluster. 
 
+
 1. Install and configure [filebeat](https://github.com/elastic/beats/tree/master/filebeat) that collects logs from files on the server and forwards these logs to your Logstash instance for processing. (see [https://www.elastic.co/guide/en/beats/filebeat/7.12/filebeat-getting-started.html](https://www.elastic.co/guide/en/beats/filebeat/6.x/filebeat-getting-started.html))
  
+
 Download  logstash-tutorial.log 
 from https://download.elastic.co/demos/logstash/gettingstarted/logstash-tutorial.log.gz and 
 unzip using
@@ -645,7 +652,9 @@ Now run it.
 bin/logstash -f first-pipeline.conf --config.reload.automatic
 ```
 The grok filter plugin is one of several plugins that are available by default in Logstash. 
+
 the grok filter plugin looks for patterns in the incoming log data, configuring the plugin requires you to make decisions about how to identify the patterns that are of interest.
+
 Edit the first-pipeline.conf to add filter.
 
 ```
