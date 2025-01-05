@@ -25,6 +25,10 @@ make hadoop user a sudoer
 
 `sudo usermod -aG sudo hadoop`
 
+set passwod for user hadoop
+
+`sudo passwd hadoop`
+
 
 
 After creating the account, it also requires to set up key-based ssh to its own account. To do this use execute following commands.
