@@ -379,7 +379,9 @@ schemaTool completed
 ```
 
 
-# Start metastore services (in a background process).
+# Start metastore services 
+
+(in a background process).
 
 ```
 bin/hive --service metastore
@@ -390,7 +392,9 @@ Create Demo Table and Test
 
 At this stage you have successfully installed hive. Lets create a sample table using following command
 
-# Try Hive QL. First call hive.
+# Try Hive QL. 
+
+First call hive.
 
 ```
 hive
