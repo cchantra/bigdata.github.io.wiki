@@ -20,20 +20,30 @@ We recommend creating a normal (nor root) account for Hadoop working. To create 
 
 `sudo adduser hadoop`
 
+make hadoop user a sudoer
+
+
+`sudo usermod -aG sudo hadoop`
+
+
 
 After creating the account, it also requires to set up key-based ssh to its own account. To do this use execute following commands.
 
+Then login using hadoop user.
+
+
 ```
-su - hadoop
+
+
 ssh-keygen -t rsa -P '' -f ~/.ssh/id_rsa
 cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
 chmod 0600 ~/.ssh/authorized_keys
 ```
 
-Now, SSH to localhost with Hadoop user. This should not ask for the password but the first time it will prompt for adding RSA to the list of known hosts.
+Now, SSH to localhost with hadoop user. This should not ask for the password but the first time it will prompt for adding RSA to the list of known hosts.
 
 ```
-ssh localhost
+ssh hadoop@localhost
 exit
 ```
 
@@ -68,6 +78,8 @@ Note: Current version is available at https://hadoop.apache.org/releases.html
 
 Set up pseudo distributed mode.
 Edit `.bashrc`
+
+check: what is `.bashrc` ?
 
 add the following environment variables.
 
@@ -283,7 +295,7 @@ check to see if everything is running correctly with `jps` command.
 
 ` jps`
 
-which should show the following components.
+which should show the following components. Try to understand each component from the lecture.
 
 ```
 19376 NodeManager
@@ -315,9 +327,10 @@ Tips: In our VM, we must enable the inbound port for your VM in order to access 
 Enable firewall on the port on your VM eg. for port 9870 for Ubuntu.
 
 
+check: What is `ufw` command?
+
 ```
 sudo ufw allow 9870/tcp
-
 
 sudo ufw reload
 ```
@@ -339,8 +352,10 @@ Then you can try
 http://localhost/:<port>
 ```
 
+
 Eg.
 
 ```
 http://localhost/:9870
 ```
+check: What do you see?
