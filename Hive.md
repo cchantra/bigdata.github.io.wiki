@@ -29,7 +29,7 @@ Setup Environment Variables
 After extracting hive archive file, switch to hadoop user and setup following environment variables in .bashrc using your editor by adding them at the end of the file. After that, save it and source it
 
 ```
-export HADOOP_USER_CLASSPATH_FIRST=true
+ export HADOOP_USER_CLASSPATH_FIRST=true
  export HADOOP_PREFIX=/where/hadoop/install
  export HIVE_HOME=/where/is/hive
  export PATH=$HIVE_HOME/bin:$PATH
