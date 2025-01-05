@@ -1,4 +1,3 @@
-# Hadoop installation
 
 (Ref: https://tecadmin.net/setup-hadoop-on-ubuntu/)
 
