@@ -161,7 +161,10 @@ Edit mapred-site.xml
    <value>yarn</value>
  </property>
 </configuration>
+```
 Edit yarn-site.xml
+
+```
 <configuration>
  <property>
   <name>yarn.nodemanager.aux-services</name>
@@ -353,13 +356,13 @@ ssh -L 9870:10.3.134.8:9870 hadoop@10.3.134.8
 Then you can try
 
 ```
-http://localhost/:<port>
+http://localhost:<port>
 ```
 
 
 Eg.
 
 ```
-http://localhost/:9870
+http://localhost:9870
 ```
 check: What do you see?
