@@ -58,7 +58,7 @@ Next : Install hadoop
 Please login into hadoop to install:
 
 ```
-su - hadoop
+ssh hadoop@10.3.133.xx
 ```
 
 ```
