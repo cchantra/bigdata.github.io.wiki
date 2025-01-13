@@ -96,10 +96,12 @@ export HADOOP_HDFS_HOME=$HADOOP_HOME
 export YARN_HOME=$HADOOP_HOME
 export HADOOP_COMMON_LIB_NATIVE_DIR=$HADOOP_HOME/lib/native
 export PATH=$PATH:$HADOOP_HOME/sbin:$HADOOP_HOME/bin
-apply the changes
-source ~/.bashrc
+
 ```
 
+apply the changes using the command
+
+`source ~/.bashrc`
 
 setup java path
 
@@ -110,9 +112,13 @@ using vi editor or nano
 
 ```
 vi $HADOOP_HOME/etc/hadoop/hadoop-env.sh
-export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
 ```
 
+add the following line
+
+```
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+```
 
 set up hadoop configuration file
 
