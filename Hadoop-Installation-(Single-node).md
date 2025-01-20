@@ -336,8 +336,22 @@ See all information at port 8042.
 http://<yourip>:8042/
 ```
 
-Tips: In our VM, we must enable the inbound port for your VM in order to access the VM using web browser.
-Enable firewall on the port on your VM eg. for port 9870 for Ubuntu.
+Tips: In our VM, we may need to enable the inbound port for your VM in order to access the VM using web browser.
+If the firewall is up, checking
+
+```
+sudo ufw status
+```
+
+if it is not active,
+
+```
+Status: inactive
+```
+
+If active,
+
+Enable firewall to allow on the port on your VM eg. for port 9870 for Ubuntu.
 
 
 check: What is `ufw` command?
@@ -371,4 +385,10 @@ Eg.
 ```
 http://localhost:9870
 ```
+
+
+```
+http://localhost:8088
+```
+
 check: What do you see?
