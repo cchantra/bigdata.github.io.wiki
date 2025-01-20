@@ -17,8 +17,11 @@ https://phoenixnap.com/kb/how-to-install-python-3-ubuntu
 
 
 Create mapper.py and reducer.py in your home directory with your favorite editor: eg. nano , copy the following to your reducer.py 
-$nano reducer.py
+```
+nano reducer.py
+```
 
+```
  #!/usr/bin/env python3
 """reducer.py"""
 
@@ -65,7 +68,8 @@ Then save it.
 
 Create mapper.py
 
-```nano mapper.py
+```
+nano mapper.py
 ```
 
 copy the following
@@ -125,7 +129,8 @@ echo "foo foo quux labs foo bar quux" | ./mapper.py
 
 or
   
-``` cat 27045.txt | ./mapper.py
+``` 
+cat 27045.txt | ./mapper.py
 
 ```
 
@@ -160,7 +165,11 @@ check if you have the following to mapred-site.xml. If not , add them.
 
 ```
  hadoop jar /home/hadoop/hadoop/share/hadoop/tools/lib/hadoop-streaming-3.2.1.jar -file ./mapper.py    -mapper ./mapper.py -file ./reducer.py   -reducer ./reducer.py -input /27045.txt -output /gutenberg
+```
 
+The output shows
+
+```
 
 ....
 2021-08-28 22:49:38,193 INFO mapreduce.Job: Running job: job_1628560123673_0004
