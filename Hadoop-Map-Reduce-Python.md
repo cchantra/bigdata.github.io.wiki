@@ -22,7 +22,7 @@ nano reducer.py
 ```
 
 ```
- #!/usr/bin/env python3
+#!/usr/bin/env python3
 """reducer.py"""
 
 from operator import itemgetter
