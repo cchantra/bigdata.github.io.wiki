@@ -15,18 +15,21 @@ pip3 install jupyterlab —-user
 Optional
 
 
-1. `jupyter server --generate-config `
-2. edit the `jupyter_server_config.py`
+1. Run `jupyter server --generate-config `
+2. edit the `jupyter_server_config.py` by
+` vi /home/hadoop/.jupyter/jupyter_server_config.py`
 
 made changes by add into the following command eg. to make passwordless, ….or more if desired
 
 ```
- c.NotebookApp.token = ''
- c.NotebookApp.password = u''
- c.NotebookApp.open_browser = False
- c.NotebookApp.port = 8887
- c.NotebookApp.ip = '0.0.0.0'
- c.NotebookApp.allow_remote_access = True
+c.NotebookApp.token = ''
+c.NotebookApp.password = u''
+c.NotebookApp.no_broswer = True
+c.NotebookApp.open_browser = False
+c.NotebookApp.port = 8887
+c.NotebookApp.ip = '0.0.0.0'
+c.NotebookApp.allow_origin = '*'
+c.NotebookApp.allow_remote_access = True
 ```
 
 (https://docs.jupyter.org/en/latest/use/jupyter-directories.html)
@@ -35,7 +38,7 @@ You can make it as a service by following
 
 (https://www.digitalocean.com/community/tutorials/how-to-set-up-a-jupyterlab-environment-on-ubuntu-18-04)
 
-Eg. my service file  `vi /etc/systemd/system/Jupyter.service`
+Eg. my service file  `sudo vi /etc/systemd/system/Jupyter.service`
 
 ```
 [Unit]
@@ -45,12 +48,11 @@ Type=simple
 User=hadoop
 Group=hadoop
 WorkingDirectory=/home/hadoop
-#ExecStart=/usr/local/bin/jupyter-lab --config=/home/hadoop/.jupyter/jupyter_server_config.json --port=8887 --no-browser --ip='0.0.0.0' --allow_origion='*' --allow_remote_access=True
-ExecStart=jupyter-lab
+ExecStart=/home/hadoop/.local/bin/jupyter-lab --config=/home/hadoop/.jupyter/jupyter_server_config.py
+config=/home/avkash/.jupyter/jupyter_server_config.py
 Restart=on-failure
 RestartSec=5s
 [Install]
-WantedBy=multi-user.target
 WantedBy=multi-user.target
 ```
 
@@ -58,18 +60,22 @@ Then enable and start service, allow port for web access
 
 ```
  sudo systemctl enable Jupyter.service
+ sudo systemctl  daemon-reload
  sudo systemctl start Jupyter.service
  sudo systemctl status Jupyter.service
  sudo ufw allow 8887/tcp
 
 ```
 
-Now you should be able to acess http://10.3.133.xxx:8887
+Now you should be able to acess http://10.3.133.xx:8887
+
 
 If not, consider using ssh tunnel
 
 ```
-ssh -L -N 8887:10.3.133.xx:8887 hadoop@10.3.133.xxx -vv
+ssh -L   8887:10.3.133.xx:8887 hadoop@10.3.133.xx
 ```
+
+then, goto http://localhost:8887
 
 
