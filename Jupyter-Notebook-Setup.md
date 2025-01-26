@@ -9,7 +9,7 @@ sudo apt install python3-pip
 Install jupyter-lab
 
 ```
-pip3 install jupyterlab —user  
+pip3 install jupyterlab 
 ```
 
 Optional
