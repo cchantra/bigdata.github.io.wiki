@@ -249,8 +249,8 @@ eg. my case  http://10.3.133.231:8088/
 
 If you want to run again, you should delete  the output folder ,e.g. `/gutenberg` output.
 ```
-hadoop dfs -rm   /gutenberg/*
-hadoop dfs -rmdir  /gutenberg
+hadoop dfs -rm -r -f  /gutenberg
+ 
 ```
 
 More see:
