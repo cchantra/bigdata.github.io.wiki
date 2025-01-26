@@ -24,7 +24,6 @@ made changes by add into the following command eg. to make passwordless, ….or 
 ```
 c.NotebookApp.token = ''
 c.NotebookApp.password = u''
-c.NotebookApp.no_broswer = True
 c.NotebookApp.open_browser = False
 c.NotebookApp.port = 8887
 c.NotebookApp.ip = '0.0.0.0'
