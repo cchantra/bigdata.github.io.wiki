@@ -1,4 +1,5 @@
 preparation for coding
+Assume we are at user: hadoop
 
 Install pip3  (since by now you should have python3 installed, we only install pip)
 
