@@ -48,7 +48,6 @@ User=hadoop
 Group=hadoop
 WorkingDirectory=/home/hadoop
 ExecStart=/home/hadoop/.local/bin/jupyter-lab --config=/home/hadoop/.jupyter/jupyter_server_config.py
-config=/home/avkash/.jupyter/jupyter_server_config.py
 Restart=on-failure
 RestartSec=5s
 [Install]
