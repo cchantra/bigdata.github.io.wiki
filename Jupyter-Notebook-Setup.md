@@ -16,7 +16,7 @@ pip3 install jupyterlab
 Optional
 
 
-1. Run `jupyter server --generate-config `
+1. Run `~/.local/bin/jupyter server --generate-config `
 2. edit the `jupyter_server_config.py` by
 ` vi /home/hadoop/.jupyter/jupyter_server_config.py`
 
