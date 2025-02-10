@@ -824,20 +824,19 @@ Time taken: 12.478 seconds
 
 
 ```
-select * from TwitterExampleRCtable limit 10;
+hive> select * from TwitterExampleRCtable limit 10;
 OK
-NULL            PLURALSIGHT BIG DATA AND REPORTING WITH MONGODB TUTORIAL-kEISO - - Arganza kEISO has released PluralSigh        ’s... h         p://    NULL    Apr 26 04:50:06 UTC 2014        Bay Area, CA    0       re      NULL    NULL
-NULL            PLURALSIGHT BIG DATA AND REPORTING WITH MONGODB TUTORIAL-kEISO - - Arganza kEISO has released PluralSigh        ’s... h         p://    NULL    Apr 26 04:50:06 UTC 2014        Bay Area, CA    0       re      NULL    NULL
-NULL            PLURALSIGHT BIG DATA AND REPORTING WITH MONGODB TUTORIAL-kEISO - - Arganza kEISO has released PluralSigh        ’s... h         p://    NULL    Apr 26 04:50:06 UTC 2014        Bay Area, CA    0       re      NULL    NULL
-NULL            PLURALSIGHT BIG DATA AND REPORTING WITH MONGODB TUTORIAL-kEISO - - Arganza kEISO has released PluralSigh        ’s... h         p://    NULL    Apr 26 04:50:06 UTC 2014        Bay Area, CA    0       re      NULL    NULL
-NULL            PLURALSIGHT BIG DATA AND REPORTING WITH MONGODB TUTORIAL-kEISO - - Arganza kEISO has released PluralSigh        ’s... h         p://    NULL    Apr 26 04:50:06 UTC 2014        Bay Area, CA    0       re      NULL    NULL
-NULL    her     wi              er and me       NULL    inMahone 169    Sa     NULL     NULL
-NULL    her     wi              er and me       NULL    inMahone 169    Sa     NULL     NULL
-NULL    her     wi              er and me       NULL    inMahone 169    Sa     NULL     NULL
-NULL    her     wi              er and me       NULL    inMahone 169    Sa     NULL     NULL
-NULL    her     wi              er and me       NULL    inMahone 169    Sa     NULL     NULL
-Time taken: 0.087 seconds, Fetched: 10 row(s)
-
+459917312909647872      cloudfeednet    PLURALSIGHT BIG DATA AND REPORTING WITH MONGODB TUTORIAL-kEISO - - Arganza kEISO has released PluralSight’s... http://t.co/2nD7FxL909   Sat Apr 26 04:50:06 UTC 2014    Bay Area, CA    0       retweet     0       326
+459917312909647872      cloudfeednet    PLURALSIGHT BIG DATA AND REPORTING WITH MONGODB TUTORIAL-kEISO - - Arganza kEISO has released PluralSight’s... http://t.co/2nD7FxL909   Sat Apr 26 04:50:06 UTC 2014    Bay Area, CA    0       retweet     0       326
+459917312909647872      cloudfeednet    PLURALSIGHT BIG DATA AND REPORTING WITH MONGODB TUTORIAL-kEISO - - Arganza kEISO has released PluralSight’s... http://t.co/2nD7FxL909   Sat Apr 26 04:50:06 UTC 2014    Bay Area, CA    0       retweet     0       326
+459917312909647872      cloudfeednet    PLURALSIGHT BIG DATA AND REPORTING WITH MONGODB TUTORIAL-kEISO - - Arganza kEISO has released PluralSight’s... http://t.co/2nD7FxL909   Sat Apr 26 04:50:06 UTC 2014    Bay Area, CA    0       retweet     0       326
+459917312909647872      cloudfeednet    PLURALSIGHT BIG DATA AND REPORTING WITH MONGODB TUTORIAL-kEISO - - Arganza kEISO has released PluralSight’s... http://t.co/2nD7FxL909   Sat Apr 26 04:50:06 UTC 2014    Bay Area, CA    0       retweet     0       326
+459917350704513024      anamarialeon2   you following me in my other twitter and me the hacked , please follow me I would be happy again @AustinMahone 169      Sat Apr 26 04:50:15 UTC 2014    Chicago 0       retweet 0       114
+459917350704513024      anamarialeon2   you following me in my other twitter and me the hacked , please follow me I would be happy again @AustinMahone 169      Sat Apr 26 04:50:15 UTC 2014    Chicago 0       retweet 0       114
+459917350704513024      anamarialeon2   you following me in my other twitter and me the hacked , please follow me I would be happy again @AustinMahone 169      Sat Apr 26 04:50:15 UTC 2014    Chicago 0       retweet 0       114
+459917350704513024      anamarialeon2   you following me in my other twitter and me the hacked , please follow me I would be happy again @AustinMahone 169      Sat Apr 26 04:50:15 UTC 2014    Chicago 0       retweet 0       114
+459917350704513024      anamarialeon2   you following me in my other twitter and me the hacked , please follow me I would be happy again @AustinMahone 169      Sat Apr 26 04:50:15 UTC 2014    Chicago 0       retweet 0       114
+Time taken: 0.155 seconds, Fetched: 10 row(s)
 ```
 
 -Find top 10 countries who tweeted most from TwitterExampleRCtable :
@@ -848,12 +847,14 @@ SELECT profileLocation, COUNT(txt) as count1
     FROM TwitterExampleRCtable 
     GROUP BY profileLocation 
     ORDER BY count1 desc limit 10;
-..
-Total MapReduce CPU Time Spent: 5 seconds 950 msec
-OK
-hings   11
- Apr 26 04:50:16 UTC 2014       Chicago, IL.    0       re      8
 ...
+OK
+Chicago, IL     11
+Chicago, IL.    8
+Bay Area, CA    5
+Chicago 5
+NULL    0
+Time taken: 40.631 seconds, Fetched: 5 row(s)
 ```
 
 
