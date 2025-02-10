@@ -58,7 +58,7 @@ Before running hive we need to create /tmp and /user/hive/warehouse and set them
 
 ```
 cp /home/hadoop/hadoop/share/hadoop/common/lib/guava-27.0-jre.jar /home/hadoop/hive/lib
-rm /home/hadoop/hive/lib/guava-14.0.jar
+rm /home/hadoop/hive/lib/guava-14.0.1.jar
 ```
 
 Now, let's start using hive using following command.
