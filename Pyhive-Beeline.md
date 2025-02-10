@@ -71,7 +71,7 @@ Time taken: 2.041 seconds
 my case: hive is at /home/hadoop
 ```shell-session
 cd hive/
-bin/hive --service metastore
+nohup bin/hive --service metastore &
 bin/hiveserver2 &
 ```
 
