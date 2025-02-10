@@ -983,21 +983,42 @@ Partitions are horizontal slices of data which allow large sets of data to be se
 Here is the sample syntax to create a partitioned table and load data into partitions.
 
 ```
+-- Create Partitioned Table
+DROP TABLE IF EXISTS PARTITIONEDExample;
+
 CREATE TABLE PARTITIONEDExample(
-      tweetId BIGINT, username STRING, txt STRING,favc BIGINT,retweet STRING,
-      retcount BIGINT,followerscount BIGINT) 
-    COMMENT 'This is the Twitter streaming data' 
-    PARTITIONED BY(CreatedAt STRING, profileLocation STRING) 
-    ROW FORMAT DELIMITED FIELDS 
-    TERMINATED BY 't' STORED AS TEXTFILE;
+    tweetId BIGINT, 
+    username STRING, 
+    txt STRING,
+    favc BIGINT,
+    retweet STRING,
+    retcount BIGINT,
+    followerscount BIGINT
+) 
+COMMENT 'This is the Twitter streaming data' 
+PARTITIONED BY(CreatedAt STRING, profileLocation STRING) 
+ROW FORMAT DELIMITED 
+FIELDS TERMINATED BY '\t' 
+STORED AS TEXTFILE;
 
+-- Set dynamic partition mode
+SET hive.exec.dynamic.partition=true;
+SET hive.exec.dynamic.partition.mode=nonstrict;
 
+-- Insert data with partition
 INSERT OVERWRITE TABLE PARTITIONEDExample 
-    PARTITION (CreatedAt="26 04:50:56 UTC 2014",profileLocation="Chicago") 
-    SELECT tweetId,username,txt,favc,retweet,retcount,followerscount 
-    FROM twitterexampletextexample
-    where profileLocation='Chicago' limit 100;
-
+PARTITION (CreatedAt='Sat Apr 26 04:50:15 UTC 2014', profileLocation='Chicago') 
+SELECT 
+    tweetId,
+    username,
+    txt,
+    favc,
+    retweet,
+    retcount,
+    followerscount 
+FROM twitterexampletextexample
+WHERE profileLocation='Chicago' 
+LIMIT 100;
 ```
 
 -Tables with buckets
@@ -1005,24 +1026,46 @@ INSERT OVERWRITE TABLE PARTITIONEDExample
 Bucketing is a technique that allows to cluster or segment large sets of data to optimize query performance.
 
 ```
+-- Create Bucketed Table
+DROP TABLE IF EXISTS BucketingExample;
 
 CREATE TABLE BucketingExample(
-        tweetId BIGINT, username STRING,
-        txt STRING,CreatedAt STRING,favc BIGINT,retweet STRING,retcount BIGINT, followerscount BIGINT)
-    COMMENT 'This is the Twitter streaming data'
-    PARTITIONED BY( profileLocation STRING)
-    CLUSTERED BY(tweetId) INTO 2 BUCKETS
-    ROW FORMAT DELIMITED
-    FIELDS TERMINATED BY 't'
-    STORED AS TEXTFILE;
+    tweetId BIGINT, 
+    username STRING,
+    txt STRING,
+    CreatedAt STRING,
+    favc BIGINT,
+    retweet STRING,
+    retcount BIGINT, 
+    followerscount BIGINT
+)
+COMMENT 'This is the Twitter streaming data'
+PARTITIONED BY(profileLocation STRING)
+CLUSTERED BY(tweetId) INTO 2 BUCKETS
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '\t'
+STORED AS TEXTFILE;
 
-set hive.enforce.bucketing = true; 
-    INSERT OVERWRITE TABLE BucketingExample PARTITION (profileLocation="Chicago")    
-    SELECT tweetId,username,txt,CreatedAt,favc,retweet,retcount,followerscount       
-    FROM twitterexampletextexample
-    where profileLocation='Chicago' limit 100;
+-- Set required properties
+SET hive.enforce.bucketing = true;
+SET hive.exec.dynamic.partition=true;
+SET hive.exec.dynamic.partition.mode=nonstrict;
 
-
+-- Insert data
+INSERT OVERWRITE TABLE BucketingExample 
+PARTITION(profileLocation='Chicago')    
+SELECT 
+    tweetId,
+    username,
+    txt,
+    CreatedAt,
+    favc,
+    retweet,
+    retcount,
+    followerscount       
+FROM twitterexampletextexample
+WHERE profileLocation='Chicago' 
+LIMIT 100;
 ```
  
     
