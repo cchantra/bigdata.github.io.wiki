@@ -211,7 +211,7 @@ You may change mysql password properly. Here I use user name ‘root’ and pass
 
 <property>
  <name>hive.metastore.warehouse.dir</name>
- <value>hdfs://server1:9000/user1/hive/warehouse</value>
+ <value>hdfs://localhost:9000/user1/hive/warehouse</value>
 </property>
 
 </configuration>
@@ -284,13 +284,6 @@ create `/home/hadoop/hive/conf/core-site.xml`
 ```
 
 Then save it.
-
-Also make sure that `server1` exists in `/etc/hosts`
-
-```
-127.0.0.1 localhost
-10.3.xxx.xxx server1
-```
 
 
 # Create hive meta-store
@@ -463,7 +456,7 @@ Stage-3 is filtered out by condition resolver.
 Stage-5 is filtered out by condition resolver.
 
 
-Moving data to: hdfs://server1:9000/user/hive/warehouse/demo1/.hive-staging_hive_2015-04-25_18-27-52_772_2752692263082577145-1/-ext-10000
+Moving data to: hdfs://localhost:9000/user/hive/warehouse/demo1/.hive-staging_hive_2015-04-25_18-27-52_772_2752692263082577145-1/-ext-10000
 
 
 Loading data to table default.demo1
@@ -512,7 +505,7 @@ The create table in hive QL.
 hive> create table demo2 (name string);
 OK
 Time taken: 2.516 seconds
-hive> load data inpath 'hdfs://server1:9000/demo.txt' into table demo2;
+hive> load data inpath 'hdfs://localhost:9000/demo.txt' into table demo2;
 Loading data to table default.demo2
 Table default.demo2 stats: [numFiles=1, totalSize=43]
 OK
@@ -586,7 +579,7 @@ start hive and then put the commands:
 - load data csv to Tables
 
 ```
-hive>  LOAD DATA INPATH 'hdfs://server1:9000/data_hive/Batting.csv' OVERWRITE INTO TABLE temp_batting;
+hive>  LOAD DATA INPATH 'hdfs://localhost:9000/data_hive/Batting.csv' OVERWRITE INTO TABLE temp_batting;
  ```
 
 
@@ -614,7 +607,7 @@ Query ID = hadoop_20230804170128_c4f2502d-576f-44be-9b77-4fda34e12f8d
 Total jobs = 3
 Launching Job 1 out of 3
 Number of reduce tasks is set to 0 since there's no reduce operator
-Starting Job = job_1689960917796_0019, Tracking URL = http://server1:8088/proxy/application_1689960917796_0019/
+Starting Job = job_1689960917796_0019, Tracking URL = http://localhost:8088/proxy/application_1689960917796_0019/
 Kill Command = /home/hadoop/hadoop/bin/hadoop job  -kill job_1689960917796_0019
 Hadoop job information for Stage-1: number of mappers: 1; number of reducers: 0
 2023-08-04 17:01:38,400 Stage-1 map = 0%,  reduce = 0%
@@ -624,7 +617,7 @@ Ended Job = job_1689960917796_0019
 Stage-4 is selected by condition resolver.
 Stage-3 is filtered out by condition resolver.
 Stage-5 is filtered out by condition resolver.
-Moving data to directory hdfs://server1:9000/user/hive/warehouse/batting/.hive-staging_hive_2023-08-04_17-01-28_633_1686320822013581688-1/-ext-10000
+Moving data to directory hdfs://localhost:9000/user/hive/warehouse/batting/.hive-staging_hive_2023-08-04_17-01-28_633_1686320822013581688-1/-ext-10000
 Loading data to table default.batting
 MapReduce Jobs Launched:
 Stage-Stage-1: Map: 1   Cumulative CPU: 4.48 sec   HDFS Read: 6398990 HDFS Write: 1653403 SUCCESS
@@ -751,7 +744,7 @@ CREATE TABLE TwitterExampletextexample(
     ROW FORMAT DELIMITED
     FIELDS TERMINATED BY 't'
     STORED AS TEXTFILE;
-LOAD  DATA  INPATH  'hdfs://server1:9000/data_hive/Twitterdata.txt' OVERWRITE INTO TABLE TwitterExampletextexample;
+LOAD  DATA  INPATH  'hdfs://localhost:9000/data_hive/Twitterdata.txt' OVERWRITE INTO TABLE TwitterExampletextexample;
 ```
 Test:
 
@@ -796,7 +789,7 @@ Ended Job = job_1473575783808_0014
 Stage-4 is selected by condition resolver.
 Stage-3 is filtered out by condition resolver.
 Stage-5 is filtered out by condition resolver.
-Moving data to: hdfs://server1:9000/user/hive/warehouse/twitterexamplerctable/.hive-staging_hive_2016-09-23_14-22-21_650_3647274628905325844-1/-ext-10000
+Moving data to: hdfs://localhost:9000/user/hive/warehouse/twitterexamplerctable/.hive-staging_hive_2016-09-23_14-22-21_650_3647274628905325844-1/-ext-10000
 Loading data to table default.twitterexamplerctable
 Table default.twitterexamplerctable stats: [numFiles=1, numRows=33, totalSize=2757, rawDataSize=2585]
 MapReduce Jobs Launched:
@@ -924,7 +917,7 @@ CreateTime:             Fri Sep 23 14:27:47 ICT 2016
 LastAccessTime:         UNKNOWN
 Protect Mode:           None
 Retention:              0
-Location:               hdfs://server1:9000/data/admin
+Location:               hdfs://localhost:9000/data/admin
 Table Type:             EXTERNAL_TABLE
 Table Parameters:
         EXTERNAL                TRUE
