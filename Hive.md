@@ -1067,9 +1067,31 @@ FROM twitterexampletextexample
 WHERE profileLocation='Chicago' 
 LIMIT 100;
 ```
- 
-    
- 
+# Cleanup
+
+```
+# Clean up HDFS directories
+hdfs dfs -rm -r /user/hive/warehouse/*
+hdfs dfs -rm -r /data/admin/*
+hdfs dfs -rm -r /data_hive/*
+hdfs dfs -rm -r /user1/hive/warehouse/*
+hdfs dfs -rm -r /demo.txt
+hdfs dfs -rm -r /tmp/*
+
+# Clean up local temporary files
+rm -rf /home/hadoop/hive/tmp/*
+rm -rf /tmp/hive/
+
+# Stop Hive metastore
+ps aux | grep hive
+kill -9 <metastore_process_id>  # Replace with actual process ID
+
+# Clean up metastore (optional - be careful with this!)
+mysql -u root -p
+mysql> DROP DATABASE IF EXISTS metastore;
+mysql> exit;
+```
+   
 **Reference:** hive command
 
 https://hortonworks.com/blog/hive-cheat-sheet-for-sql-users/
