@@ -79,7 +79,7 @@ bin/hiveserver2 &
 
  test connection
 ```
-apache-hive/bin/beeline -u jdbc:hive2://
+bin/beeline -u jdbc:hive2://
 ```
 you should get
 
