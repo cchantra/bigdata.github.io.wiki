@@ -285,11 +285,11 @@ create `/home/hadoop/hive/conf/core-site.xml`
 
 Then save it.
 
-Make sure that `server1` exists in `/etc/hosts`
+Also make sure that `server1` exists in `/etc/hosts`
 
 ```
 127.0.0.1 localhost
-10.3.132.xxx server1
+10.3.xxx.xxx server1
 ```
 
 
