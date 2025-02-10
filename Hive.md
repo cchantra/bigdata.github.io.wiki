@@ -732,7 +732,7 @@ Time taken: 31.126 seconds, Fetched: 151 row(s)
 3. Who are the managers for all the runs in 1).
  
 
-# Exploring tweeter data:
+# Exploring Twitter data:
 (https://hortonworks.com/hadoop-tutorial/using-hive-data-analysis/)
 
 1. Load http://hortonassets.s3.amazonaws.com/tutorial/hive/Twitterdata.txt
