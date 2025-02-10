@@ -735,6 +735,8 @@ Time taken: 31.126 seconds, Fetched: 151 row(s)
 3.  Call Hive command line
 
 ```
+DROP TABLE IF EXISTS TwitterExampletextexample;
+
 CREATE TABLE TwitterExampletextexample(
         tweetId BIGINT, username STRING,
         txt STRING, CreatedAt STRING,
@@ -769,15 +771,23 @@ Time taken: 1.317 seconds, Fetched: 10 row(s)
 Record Columnar(RC) format determines how to store relational tables on distributed computer clusters. With this format, you can get the advantages of a columnar format over row format of a record.
 
 ```
+DROP TABLE IF EXISTS TwitterExampleRCtable;
+
 CREATE TABLE TwitterExampleRCtable(
-        tweetId BIGINT, username STRING,
-        txt STRING, CreatedAt STRING,
-        profileLocation STRING COMMENT 'Location of user',
-        favc BIGINT,retweet STRING,retcount BIGINT,followerscount BIGINT)
-    COMMENT 'This is the Twitter streaming data'
-    ROW FORMAT DELIMITED
-    FIELDS TERMINATED BY 't'
-    STORED AS RCFILE;
+    tweetId BIGINT, 
+    username STRING,
+    txt STRING, 
+    CreatedAt STRING,
+    profileLocation STRING COMMENT 'Location of user',
+    favc BIGINT,
+    retweet STRING,
+    retcount BIGINT,
+    followerscount BIGINT
+)
+COMMENT 'This is the Twitter streaming data'
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '\t'
+STORED AS RCFILE;
 ```
 
 Insert to RC Table:
