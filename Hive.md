@@ -899,7 +899,7 @@ COMMENT 'This is the Twitter streaming data'
 ROW FORMAT DELIMITED
 FIELDS TERMINATED BY '\t'
 STORED AS TEXTFILE
-LOCATION '/data/admin';
+LOCATION 'hdfs://localhost:9000/data/admin';
 ```
 By creating a managed table the file you load in is moved to /apps/hive/warehouse that means that the data is controlled by hive.
 Whereas the external tables points to the /data/admin directory in which we put the `Twitterdata.txt`
