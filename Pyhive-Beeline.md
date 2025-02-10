@@ -11,16 +11,8 @@ https://mapr.com/docs/51/Hive/UsingMySQLfortheHiveMetas_29655346-d3e108.html
 
  
  * install python pip
- (You may skip this if you have it)
  
-
-```
-sudo add-apt-repository ppa:deadsnakes/ppa
-sudo apt-get update
-sudo apt-get install python3.6
-sudo apt-get install python3-pip
-sudo apt-get install python-pip
-```
+ 
  
 
  #  Install related modules
