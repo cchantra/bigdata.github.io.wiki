@@ -864,7 +864,7 @@ https://github.com/cchantra/bigdata.github.io/tree/master/hbase
 
 To create and scan table
 
-[Notebook2](https://drive.google.com/file/d/1lDAXdpGaFCcV2p2JorgNGetUBRL32v_N/view?usp=sharing)
+[Notebook2](https://colab.research.google.com/drive/1lDAXdpGaFCcV2p2JorgNGetUBRL32v_N)
 
 
 To import data from csv
