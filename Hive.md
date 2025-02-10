@@ -285,6 +285,14 @@ create `/home/hadoop/hive/conf/core-site.xml`
 
 Then save it.
 
+Make sure that `server1` exists in `/etc/hosts`
+
+```
+127.0.0.1 localhost
+10.3.132.xxx server1
+```
+
+
 # Create hive meta-store
 
 Remove old one if there exists. Your meta-store is at the folder:
