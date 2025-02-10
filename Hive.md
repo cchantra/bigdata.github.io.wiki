@@ -749,19 +749,26 @@ LOAD  DATA  INPATH  'hdfs://localhost:9000/data_hive/Twitterdata.txt' OVERWRITE 
 Test:
 
 ```
-select * from TwitterExampletextexample limit 10;
-
-
+hive> select * from TwitterExampletextexample limit 10;
 OK
-NULL            PLURALSIGHT BIG DATA AND REPORTING WITH MONGODB TUTORIAL-kEISO - - Arganza kEISO has released PluralSigh        ’s... h         p://    NULL    Apr 26 04:50:06 UTC 2014        Bay Area, CA    0       re      NULL    NULL
-NULL            PLURALSIGHT BIG DATA AND REPORTING WITH MONGODB TUTORIAL-kEISO - - Arganza kEISO has released PluralSigh        ’s... h         p://    NULL    Apr 26 04:50:06 UTC 2014        Bay Area, CA    0       re      NULL    NULL
-NULL            PLURALSIGHT BIG DATA AND REPORTING WITH MONGODB TUTORIAL-kEISO - - Arganza kEISO has released PluralSigh        ’s... h         p://    NULL    Apr 26 04:50:06 UTC 2014        Bay Area, CA    0       re      NULL    NULL
-NULL            PLURALSIGHT BIG DATA AND REPORTING WITH MONGODB TUTORIAL-kEISO - - Arganza kEISO has released PluralSigh        ’s... h         p://    NULL    Apr 26 04:50:06 UTC 2014        Bay Area, CA    0       re      NULL    NULL
-NULL            PLURALSIGHT BIG DATA AND REPORTING WITH MONGODB TUTORIAL-kEISO - - Arganza kEISO has released PluralSigh        ’s... h         p://    NULL    Apr 26 04:50:06 UTC 2014        Bay Area, CA 
-...
+459917312909647872      cloudfeednet    PLURALSIGHT BIG DATA AND REPORTING WITH MONGODB TUTORIAL-kEISO - - Arganza kEISO has released PluralSight’s... http://t.co/2nD7FxL909   Sat Apr 26 04:50:06 UTC 2014    Bay Area, CA    0       retweet     0       326
+459917312909647872      cloudfeednet    PLURALSIGHT BIG DATA AND REPORTING WITH MONGODB TUTORIAL-kEISO - - Arganza kEISO has released PluralSight’s... http://t.co/2nD7FxL909   Sat Apr 26 04:50:06 UTC 2014    Bay Area, CA    0       retweet     0       326
+459917312909647872      cloudfeednet    PLURALSIGHT BIG DATA AND REPORTING WITH MONGODB TUTORIAL-kEISO - - Arganza kEISO has released PluralSight’s... http://t.co/2nD7FxL909   Sat Apr 26 04:50:06 UTC 2014    Bay Area, CA    0       retweet     0       326
+459917312909647872      cloudfeednet    PLURALSIGHT BIG DATA AND REPORTING WITH MONGODB TUTORIAL-kEISO - - Arganza kEISO has released PluralSight’s... http://t.co/2nD7FxL909   Sat Apr 26 04:50:06 UTC 2014    Bay Area, CA    0       retweet     0       326
+459917312909647872      cloudfeednet    PLURALSIGHT BIG DATA AND REPORTING WITH MONGODB TUTORIAL-kEISO - - Arganza kEISO has released PluralSight’s... http://t.co/2nD7FxL909   Sat Apr 26 04:50:06 UTC 2014    Bay Area, CA    0       retweet     0       326
+459917350704513024      anamarialeon2   you following me in my other twitter and me the hacked , please follow me I would be happy again @AustinMahone 169      Sat Apr 26 04:50:15 UTC 2014    Chicago 0       retweet 0       114
+459917350704513024      anamarialeon2   you following me in my other twitter and me the hacked , please follow me I would be happy again @AustinMahone 169      Sat Apr 26 04:50:15 UTC 2014    Chicago 0       retweet 0       114
+459917350704513024      anamarialeon2   you following me in my other twitter and me the hacked , please follow me I would be happy again @AustinMahone 169      Sat Apr 26 04:50:15 UTC 2014    Chicago 0       retweet 0       114
+459917350704513024      anamarialeon2   you following me in my other twitter and me the hacked , please follow me I would be happy again @AustinMahone 169      Sat Apr 26 04:50:15 UTC 2014    Chicago 0       retweet 0       114
+459917350704513024      anamarialeon2   you following me in my other twitter and me the hacked , please follow me I would be happy again @AustinMahone 169      Sat Apr 26 04:50:15 UTC 2014    Chicago 0       retweet 0       114
+Time taken: 1.317 seconds, Fetched: 10 row(s)
+```
+
 -Create Table using RCFile format
 
 Record Columnar(RC) format determines how to store relational tables on distributed computer clusters. With this format, you can get the advantages of a columnar format over row format of a record.
+
+```
 CREATE TABLE TwitterExampleRCtable(
         tweetId BIGINT, username STRING,
         txt STRING, CreatedAt STRING,
@@ -771,9 +778,12 @@ CREATE TABLE TwitterExampleRCtable(
     ROW FORMAT DELIMITED
     FIELDS TERMINATED BY 't'
     STORED AS RCFILE;
+```
 
 Insert to RC Table:
-INSERT OVERWRITE TABLE TwitterExampleRCtable select * from  TwitterExampletextexample;
+
+```
+hive> INSERT OVERWRITE TABLE TwitterExampleRCtable select * from  TwitterExampletextexample;
 
 Query ID = chantana_20160923142221_d8d39f6f-de11-4a41-b4cb-af2deec1760e
 Total jobs = 1
