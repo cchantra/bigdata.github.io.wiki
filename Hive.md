@@ -862,26 +862,44 @@ Time taken: 40.631 seconds, Fetched: 5 row(s)
 Managed tables are created by default with CREATE TABLE statements, whereas External tables are used when you want your tables to point to data files in place.
 
 ```
+-- Managed Table
+DROP TABLE IF EXISTS ManagedExample;
+
 CREATE TABLE ManagedExample(
-        tweetId BIGINT, username STRING,
-        txt STRING, CreatedAt STRING,
-        profileLocation STRING,
-        favc BIGINT,retweet STRING,retcount BIGINT,followerscount BIGINT)
-    COMMENT 'This is the Twitter streaming data'
-    ROW FORMAT DELIMITED
-    FIELDS TERMINATED BY 't'
-    STORED AS TEXTFILE;
-Create external table:
-CREATE EXTERNAL TABLE IF NOT EXISTS ExternalExample(
-        tweetId BIGINT, username STRING,
-        txt STRING, CreatedAt STRING,
-        profileLocation STRING,
-        favc BIGINT,retweet STRING,retcount BIGINT,followerscount BIGINT)
-    COMMENT 'This is the Twitter streaming data'
-    ROW FORMAT DELIMITED
-    FIELDS TERMINATED BY 't'
-    STORED AS TEXTFILE
-    location '/data/admin';
+    tweetId BIGINT, 
+    username STRING,
+    txt STRING, 
+    CreatedAt STRING,
+    profileLocation STRING,
+    favc BIGINT,
+    retweet STRING,
+    retcount BIGINT,
+    followerscount BIGINT
+)
+COMMENT 'This is the Twitter streaming data'
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '\t'
+STORED AS TEXTFILE;
+
+-- External Table
+DROP TABLE IF EXISTS ExternalExample;
+
+CREATE EXTERNAL TABLE ExternalExample(
+    tweetId BIGINT, 
+    username STRING,
+    txt STRING, 
+    CreatedAt STRING,
+    profileLocation STRING,
+    favc BIGINT,
+    retweet STRING,
+    retcount BIGINT,
+    followerscount BIGINT
+)
+COMMENT 'This is the Twitter streaming data'
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '\t'
+STORED AS TEXTFILE
+LOCATION '/data/admin';
 ```
 By creating a managed table the file you load in is moved to /apps/hive/warehouse that means that the data is controlled by hive.
 Whereas the external tables points to the /data/admin directory in which we put the `Twitterdata.txt`
