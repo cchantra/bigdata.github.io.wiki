@@ -557,7 +557,7 @@ The data are in https://github.com/cchantra/bigdata.github.io/raw/refs/heads/mas
 1. Download data  : Master.csv and Batting.csv files from the dataset.
 **You can get the data provided below as well or in the server.
 ```
-wget https://github.com/cchantra/bigdata.github.io/raw/refs/heads/master/hive/hive_data_sample
+wget https://github.com/cchantra/bigdata.github.io/raw/refs/heads/master/hive/hive_data_sample.tar.gz
 tar xvf hive_data_sample.tar.gz
 ```
  2.    copy to HDFS
