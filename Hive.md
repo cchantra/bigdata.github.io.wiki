@@ -45,13 +45,13 @@ And Start Hive
 Before running hive we need to create /tmp and /user/hive/warehouse and set them chmod g+w in HDFS before create a table in Hive. Use the following commands. You can ignore $HADOOP_HOME/bin prefix if hadoop is in your searching path.
 
 ```
- cd /home/hadoop/hive
+cd /home/hadoop/hive
 
- $HADOOP_HOME/bin/hadoop fs -mkdir /user1
- $HADOOP_HOME/bin/hadoop fs -mkdir /user1/hive
- $HADOOP_HOME/bin/hadoop fs -mkdir /user1/hive/warehouse
- $HADOOP_HOME/bin/hadoop fs -chmod g+w /tmp
- $HADOOP_HOME/bin/hadoop fs -chmod g+w /user1/hive/warehouse
+$HADOOP_HOME/bin/hadoop fs -mkdir /user1
+$HADOOP_HOME/bin/hadoop fs -mkdir /user1/hive
+$HADOOP_HOME/bin/hadoop fs -mkdir /user1/hive/warehouse
+$HADOOP_HOME/bin/hadoop fs -chmod g+w /tmp
+$HADOOP_HOME/bin/hadoop fs -chmod g+w /user1/hive/warehouse
 ```
 
 **For conflicting version of guava.jar, (for hive 2.3.9 ;copy from hadoop )
@@ -207,11 +207,11 @@ You may change mysql password properly. Here I use user name ‘root’ and pass
 <property>
  <name>datanucleus.autoCreateTables</name>
  <value>True</value>
- </property>
+</property>
 
 <property>
-<name>hive.metastore.warehouse.dir</name>
-<value>hdfs://server1:9000/user1/hive/warehouse</value>
+ <name>hive.metastore.warehouse.dir</name>
+ <value>hdfs://server1:9000/user1/hive/warehouse</value>
 </property>
 
 </configuration>
@@ -279,8 +279,6 @@ create `/home/hadoop/hive/conf/core-site.xml`
     <name>hadoop.proxyuser.superuser.groups</name>
     <value>*</value>
   </property>
-
-
 
 </configuration>
 ```
@@ -373,7 +371,6 @@ Mon Jan 18 01:39:25 ICT 2021 WARN: Establishing SSL connection without server's 
 schemaTool completed
 ```
 
-
 # Start metastore services 
 
 (in a background process).
@@ -403,7 +400,7 @@ hive>
 Type the query command.
 
 ```
-hive>  CREATE TABLE demo1 (id int, name string);
+hive> CREATE TABLE demo1 (id int, name string);
 
 
 OK
