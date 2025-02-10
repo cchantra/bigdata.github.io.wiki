@@ -9,19 +9,19 @@ Download Hive Archive
 After configuring hadoop successfully on your linux system. Download latest hive source code and extract archive using following commands.
 (https://www-us.apache.org/dist/hive/)
  
-` cd /home/hadoop`
+`cd /home/hadoop`
 
-` wget https://downloads.apache.org/hive/hive-3.1.2/apache-hive-3.1.2-bin.tar.gz `
+`wget https://downloads.apache.org/hive/hive-3.1.2/apache-hive-3.1.2-bin.tar.gz `
 
 We used 2.3.9 version.
 
-`wget https://dlcdn.apache.org/hive/hive-2.3.9/apache-hive-2.3.9-bin.tar.gz`
+`wget https://archive.apache.org/dist/hive/hive-2.3.9/apache-hive-2.3.9-bin.tar.gz`
 
 
 then
 ```
- tar xzf apache-hive-2.3.9-bin.tar.gz
- mv apache-hive-2.3.9-bin hive
+tar xzf apache-hive-2.3.9-bin.tar.gz
+mv apache-hive-2.3.9-bin hive
 ```
 
 Setup Environment Variables
@@ -29,17 +29,16 @@ Setup Environment Variables
 After extracting hive archive file, switch to hadoop user and setup following environment variables in .bashrc using your editor by adding them at the end of the file. After that, save it and source it
 
 ```
- export HADOOP_USER_CLASSPATH_FIRST=true
- export HADOOP_PREFIX=/where/hadoop/install
- export HIVE_HOME=/where/is/hive
- export PATH=$HIVE_HOME/bin:$PATH
+export HADOOP_USER_CLASSPATH_FIRST=true
+export HIVE_HOME=/home/hadoop/hive
+export PATH=$HIVE_HOME/bin:$PATH
 ```
 
 Then
 
 ```
 source .bashrc
- cd hive
+cd hive
 ```
 
 And Start Hive
@@ -58,14 +57,14 @@ Before running hive we need to create /tmp and /user/hive/warehouse and set them
 **For conflicting version of guava.jar, (for hive 2.3.9 ;copy from hadoop )
 
 ```
-cp  /home/hadoop/hadoop/share/hadoop/common/lib/guava-27.0-jre.jar lib/ /home/hadoop/hive/lib
-rm  /home/hadoop/hive/lib/guava-14.0.jar
+cp /home/hadoop/hadoop/share/hadoop/common/lib/guava-27.0-jre.jar /home/hadoop/hive/lib
+rm /home/hadoop/hive/lib/guava-14.0.jar
 ```
 
 Now, let's start using hive using following command.
 
 ```
- bin/hive
+bin/hive
 ```
 
 The following is output:
@@ -126,7 +125,7 @@ wget https://downloads.mysql.com/archives/get/p/3/file/mysql-connector-java-5.1.
 
 tar xvf mysql-connector-java-5.1.48.tar.gz
 
-cp  mysql-connector-java-5.1.48/mysql-connector-java-5.1.48.jar  /home/hadoop/hive/lib/
+cp mysql-connector-java-5.1.48/mysql-connector-java-5.1.48.jar /home/hadoop/hive/lib/
 ```
 
 
@@ -162,22 +161,18 @@ You may change mysql password properly. Here I use user name ‘root’ and pass
 
 <property>
   <name>hive.exec.local.scratchdir</name>
-  <value>./tmp</value>
+  <value>/home/hadoop/hive/tmp</value>
 </property>
+
 <property>
     <name>hive.server2.active.passive.ha.enable</name>
-    <value>false</value> # change false to true
-</property>
-<property>
-  <name>javax.jdo.option.ConnectionURL</name>
-  <value>jdbc:mysql://localhost/metastore?createDatabaseIfNotExist=true</value>
+    <value>true</value>
 </property>
 
 <property>
   <name>javax.jdo.option.ConnectionURL</name>
-  <value>jdbc:mysql://localhost/metastore?createDatabaseIfNotExist=true</value>
+  <value>jdbc:mysql://localhost/metastore?createDatabaseIfNotExist=true&amp;useSSL=false&amp;allowPublicKeyRetrieval=true&amp;verifyServerCertificate=false&amp;requireSSL=false</value>
 </property>
-
 
 <property>
   <name>javax.jdo.option.ConnectionDriverName</name>
@@ -216,7 +211,7 @@ You may change mysql password properly. Here I use user name ‘root’ and pass
 
 <property>
 <name>hive.metastore.warehouse.dir</name>
-<value>hdfs://server1:9000/user/hive/warehouse</value>
+<value>hdfs://server1:9000/user1/hive/warehouse</value>
 </property>
 
 </configuration>
@@ -559,7 +554,7 @@ https://docs.cloudera.com/HDPDocuments/HDP2/HDP-2.6.0/bk_reference/content/hive-
 
 http://hortonworks.com/hadoop-tutorial/how-to-process-data-with-apache-hive/
  
-The data are in   https://github.com/cchantra/bigdata.github.io/blob/master/hive/hive_data_sample.tar.gz
+The data are in https://github.com/cchantra/bigdata.github.io/raw/refs/heads/master/hive/hive_data_sample.tar.gz
 
 1. Download data  : Master.csv and Batting.csv files from the dataset.
 **You can get the data provided below as well or in the server.
@@ -569,8 +564,8 @@ tar xvf hive_data_sample.tar.gz
  2.    copy to HDFS
 ```
  hdfs dfs -mkdir /data_hive)
- hdfs dfs -copyFromLocal Batting.csv /data_hive/Batting.csv)
- hdfs dfs -copyFromLocal Master.csv /data_hive/Master.csv)
+ hdfs dfs -copyFromLocal Batting.csv /data_hive/Batting.csv
+ hdfs dfs -copyFromLocal Master.csv /data_hive/Master.csv
 
 ```
 
