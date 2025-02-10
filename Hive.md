@@ -64,7 +64,7 @@ rm /home/hadoop/hive/lib/guava-14.0.1.jar
 Now, let's start using hive using following command.
 
 ```
-bin/hive
+hive
 ```
 
 The following is output:
@@ -384,7 +384,7 @@ schemaTool completed
 (in a background process).
 
 ```
-bin/hive --service metastore
+hive --service metastore
 ```
 
 Now you can create table and make a query.
