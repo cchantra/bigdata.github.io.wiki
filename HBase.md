@@ -519,6 +519,10 @@ In the same way that the bin/start-hbase.sh script is provided to conveniently s
 stopping hbase.................... $
 
 ```
+
+Note: you can skip all Java Part.  
+
+
 After issuing the command, it can take several minutes for the processes to shut down. Use the jps to be sure that the HMaster and HRegionServer processes are shut down.
 
 Create file 'InsertData.java'         
@@ -696,7 +700,7 @@ hadoop dfs -copyFromLocal test.csv /data/test.csv
 Import data at shell prompt:
 
 ```
-sudo hbase org.apache.hadoop.hbase.mapreduce.ImportTsv -Dimporttsv.separator=, -Dimporttsv.columns="HBASE_ROW_KEY,temp:in,temp:out" test2 hdfs://localhost:9000/data/test.csv
+hbase org.apache.hadoop.hbase.mapreduce.ImportTsv -Dimporttsv.separator=, -Dimporttsv.columns="HBASE_ROW_KEY,temp:in,temp:out" test2 hdfs://localhost:9000/data/test.csv
 ```
 
 
