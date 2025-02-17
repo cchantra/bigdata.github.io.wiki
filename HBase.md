@@ -588,7 +588,10 @@ java -cp  $(hbase classpath):$(hadoop classpath) InsertData
 
 ```
 Create file  TestHbase.java
+```
 
+
+```
 /*
 
  *      * Compile and run with:
@@ -660,6 +663,10 @@ Run:
 ```
  java -cp $(hbase classpath):$(hadoop classpath):. TestHBase 
 ```
+
+Note: There is no data. Try to insert data using hbase shell and try the code again.
+
+
 
 Result:
 ```console
@@ -808,6 +815,11 @@ ROW                                    COLUMN+CELL
 
 2 row(s) in 0.3270 seconds
 ```
+
+See more example:  https://github.com/khodeprasad/java-hbase/tree/master/src/main/java/com/khodeprasad/hbase
+
+https://www.tutorialspoint.com/hbase/hbase_create_data.htm
+
 
 (https://community.hortonworks.com/articles/4942/import-csv-data-into-hbase-using-importtsv.html)
 
