@@ -146,91 +146,48 @@ my hbase-site.xml
    //Here you have to set the path where you want HBase to store its files.
 
    <property>
-
       <name>hbase.zookeeper.property.dataDir</name>
-
       <value>/home/hadoop/zookeeper</value>
-
    </property>
-
    <property>
-
       <name>hbase.cluster.distributed</name>
-
    <value>true</value>
-
    </property>
-
    <property>
-
       <name>hbase.rootdir</name>
-
       <value>hdfs://localhost:9000/hbase_data</value>
-
    </property>
-
    <property>
-
         <name>hbase.tmp.dir</name>
-
         <value>/home/hadoop/hbase/tmp</value>
-
         <description>Temporary directory on the local filesystem.</description>
-
    </property>
-
    <property> <name>hbase.master</name> <value>localhost:60000</value>
-
    </property>
-
        <property>
-
         <name>hbase.zookeeper.quorum</name>
-
         <value>localhost</value>
-
     </property>
-
         <property>
-
         <name>hbase.zookeeper.property.clientPort</name>
-
         <value>2182</value>
-
     </property>
-
- <property>
-
+   <property>
     <name>dfs.replication</name>
-
     <value>1</value>
-
   </property>
-
   <property>
-
     <name>hbase.unsafe.stream.capability.enforce</name>
-
     <value>false</value>
-
   </property>
-
   <property>
-
     <name>zookeeper.znode.parent</name>
-
     <value>/hbase</value>
-
   </property>
-
  <property>
-
     <name>timeline.metrics.service.operation.mode</name>
-
     <value>distributed</value>
-
   </property>
-
 </configuration>
 
 ```
@@ -615,7 +572,12 @@ public class InsertData {
 
 }
 ```
- 
+To run InsertData.java
+
+```
+javac -cp $(hbase classpath):$(hadoop classpath) InsertData.java
+java -cp  $(hbase classpath):$(hadoop classpath) InsertData
+```
  
 
   Testing Hbase program
@@ -657,9 +619,9 @@ Create file  TestHbase.java
 
             Admin hAdmin = conn.getAdmin();
 
-    TableName table1 = TableName.valueOf("test2");
+    TableName table1 = TableName.valueOf("test3");
 
-    Table table = conn.getTable(table1)               
+    Table table = conn.getTable(table1);               
 
              Scan scan = new Scan();
 
