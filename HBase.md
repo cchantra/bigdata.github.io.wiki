@@ -825,7 +825,7 @@ https://github.com/cchantra/bigdata.github.io/tree/master/hbase
 
 
 
-# Try happybase  
+# Try happybase  For hbase python
 
 
 To create and scan table
