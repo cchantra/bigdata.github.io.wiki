@@ -664,7 +664,11 @@ Run:
  java -cp $(hbase classpath):$(hadoop classpath):. TestHBase 
 ```
 
-Note: There is no data. Try to insert data using hbase shell and try the code again.
+Note: There is no data. Try to insert data using hbase shell .
+
+```
+hbase(main):015:0> put 'test3', 'row1', 'cf:a', 'value1'
+```
 
 
 
