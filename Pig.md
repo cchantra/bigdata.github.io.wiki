@@ -218,7 +218,11 @@ List the movies that have rating between 3 and 4
 
 DESCRIBE The schema of a relation/alias can be viewed using the DESCRIBE command: 
 
-` DESCRIBE movies;  movies: {id: int,name: chararray,year: int,rating: double,duration: int}`
+` DESCRIBE movies;`
+
+The output:
+
+` movies: {id: int,name: chararray,year: int,rating: double,duration: int}`
 
 Viewing step by step with ILLUSTRATE
 
