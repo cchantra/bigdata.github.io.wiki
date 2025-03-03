@@ -44,6 +44,7 @@ so we have to move the pig_utils.py there.
 
 # register python
 
+Assume you have demo2.txt on hdfs
 ```console
 pig -x local
 
@@ -88,7 +89,7 @@ job_local1364112294_0003
 
 ```console
 
-grunt>REGISTER '/home/hadoop/myscripts/my_udfs.py' using jython as my_special_udfs
+grunt>REGISTER '/home/hadoop/pig/myscripts/my_udfs.py' using jython as my_special_udfs
 
 2020-08-20 16:02:14,825 [main] INFO  org.apache.hadoop.conf.Configuration.deprecation - io.bytes.per.checksum is deprecated. Instead, use dfs.bytes-per-checksum
 2020-08-20 16:02:14,839 [main] INFO  org.apache.pig.scripting.jython.JythonScriptEngine - created tmp python.cachedir=/tmp/pig_jython_8557535746916413601
