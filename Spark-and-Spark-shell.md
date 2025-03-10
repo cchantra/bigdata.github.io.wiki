@@ -374,7 +374,7 @@ scala> bankDataFrame.filter($"marital" === "single").write.parquet("/spark_data/
 -previous campaign participation affects the current campaign deposit or not?
 
 
-## Running Spark scala
+# Running Spark scala
 
 
 Scala program: Hello world
@@ -448,7 +448,7 @@ say we copy the file  RELEASE to hdfs.
 hdfs dfs -put RELEASE /RELEASE
 ```
 
-## Running spark python
+# Running Spark python
 
 Then run spark with python file.
  
@@ -489,7 +489,7 @@ https://stackoverflow.com/questions/25193488/how-to-turn-off-info-logging-in-spa
 
 You may skip the following if not use JAVA.
 
-## Running Spark Java,
+# Running Spark Java,
 
 
 Follow the instruction in https://spark.apache.org/docs/latest/quick-start.html
