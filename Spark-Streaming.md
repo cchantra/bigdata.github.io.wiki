@@ -102,6 +102,8 @@ Streaming sources:
 
 -Basic sources: Sources directly available in the StreamingContext API. Examples: file systems, and socket connections.
 
+(https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html)
+
 -Advanced sources: Sources like Kafka, Flume, Kinesis, etc. are available through extra utility classes.  (http://spark.apache.org/docs/latest/streaming-programming-guide.html#linking)
 
 ```
