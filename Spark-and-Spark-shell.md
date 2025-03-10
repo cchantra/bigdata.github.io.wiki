@@ -418,7 +418,7 @@ MASTER=local[4] ./bin/pyspark
 say we copy the file  RELEASE to hdfs.
 
 ```
-hdfs dfs -put RELEASE
+hdfs dfs -put RELEASE /RELEASE
 ```
 
 Then run spark with python file.
