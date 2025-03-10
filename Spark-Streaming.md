@@ -2,7 +2,7 @@
 
 In any stream processing system, broadly speaking, there are three steps in processing the data.
 
-1.Receiving the data: The data is received from sources using Receivers or otherwise.
+1. Receiving the data: The data is received from sources using Receivers or otherwise.
 
 2. Transforming the data: The received data is transformed using DStream and RDD transformations.
 
@@ -187,7 +187,7 @@ wget  https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/spark/
 wget  https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/spark/twitter_spark.py
 ```
 
-# Testing with twitter API
+# Testing with twitter API (Deprecated)
 
  1. Open jupyer notebook at shell prompt
 
