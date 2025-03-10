@@ -170,7 +170,6 @@ The table below shows the fields with some sample data:
 
 Then login to hadoop
 ```
- su - hadoop
 
 wget  https://raw.githubusercontent.com/mapr-demos/getting-started-spark-on-mapr/master/data/auctiondata.csv
 
@@ -183,6 +182,7 @@ hadoop fs -put auctiondata.csv /spark_data
 
 
 ```console
+
 scala> val auctionData = spark.read.textFile("hdfs://localhost:9000/spark_data/auctiondata.csv")
 
 scala> auctionData.first() 
@@ -262,7 +262,9 @@ At unix shell prompt, try to see your filename
 ```
 hdfs dfs -ls /spark_data/results/json/xbox
 ```
-my case , the output is
+
+
+My case, the output is
 
 
 ```console
