@@ -24,7 +24,7 @@ DStreams can be created either from input data streams from sources such as Kafk
 
 Try [test_spark_stream.ipynb](https://drive.google.com/file/d/16_uEJOv-oOtRpdrV88b39GDYygdECdMO/view?usp=drive_link)
 
-as in[ the clip.](https://youtu.be/auL19C-9YW4)
+as in [ the video.](https://youtu.be/auL19C-9YW4)
 
 # Steps
 
@@ -184,11 +184,15 @@ Get starter files:
 
 ```
 wget  https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/spark/spark.ipynb
-wget  https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/spark/twitter_spark.py
+
 ```
 
 # Testing with twitter API (Deprecated)
 
+```
+wget  https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/spark/twitter_spark.py
+
+```
  1. Open jupyer notebook at shell prompt
 
 ```
