@@ -185,19 +185,54 @@ hadoop fs -put auctiondata.csv /spark_data
 ```console
 scala> val auctionData = spark.read.textFile("hdfs://localhost:9000/spark_data/auctiondata.csv")
 
-scala> auctionData.first() res0: String = 8213034705,95,2.927373,jake7870,0,95,117.5,xbox,3  scala> auctionData.count() res1: Long = 10654
+scala> auctionData.first() 
 
-scala> auctionData.show() +--------------------+ |               value| +--------------------+ |8213034705,95,2.9...| |8213034705,115,2....| |8213034705,100,2....| |8213034705,117.5,...| |8213060420,2,0.06...| |8213060420,15.25,...| |8213060420,3,0.18...| |8213060420,10,0.1...| |8213060420,24.99,...| |8213060420,20,0.2...| |8213060420,22,0.2...| |8213060420,24,0.2...| |8213060420,26,0.2...| |8213060420,80,0.5...| |8213060420,75,0.6...| |8213060420,85,0.6...| |8213060420,83,0.8...| |8213060420,100,1....| |8213060420,100,1....| |8213060420,110,1....| +--------------------+ only showing top 20 rows
+res0: String = 8213034705,95,2.927373,jake7870,0,95,117.5,xbox,3  scala> auctionData.count() res1: Long = 10654
 
-scala>  auctionData.take(3) res6: Array[String] = Array(8213034705,95,2.927373,jake7870,0,95,117.5,xbox,3, 8213034705,115,2.943484,davidbresler2,1,95,117.5,xbox,3, 8213034705,100,2.951285,gladimacowgirl,58,95,117.5,xbox,3)
+scala> auctionData.show() 
 
-scala> auctionData.filter(line => line.contains("xbox")).count() res3: Long = 2784  scala> auctionData.filter(line => line.contains("palm")).count() res4: Long = 5924
 
-scala> val auctionDataFrame = spark.read.format("csv").option("inferSchema",true).
++--------------------+
+|               value|
++--------------------+
+|8213034705,95,2.9...|
+|8213034705,115,2....|
+|8213034705,100,2....|
+|8213034705,117.5,...|
+|8213060420,2,0.06...|
+|8213060420,15.25,...|
+|8213060420,3,0.18...|
+|8213060420,10,0.1...|
+|8213060420,24.99,...|
+|8213060420,20,0.2...|
+|8213060420,22,0.2...|
+|8213060420,24,0.2...|
+|8213060420,26,0.2...|
+|8213060420,80,0.5...|
+|8213060420,75,0.6...|
+|8213060420,85,0.6...|
+|8213060420,83,0.8...|
+|8213060420,100,1....|
+|8213060420,100,1....|
+|8213060420,110,1....|
++--------------------+
+only showing top 20 rows
 
-load("hdfs://localhost:9000/spark_data/auctiondata.csv").toDF("auctionid","bid","bidtime","bidder","bidderrate",
 
-"openbid","price","item","daystolive")
+
+scala>  auctionData.take(3)
+
+ res6: Array[String] = Array(8213034705,95,2.927373,jake7870,0,95,117.5,xbox,3, 8213034705,115,2.943484,davidbresler2,1,95,117.5,xbox,3, 8213034705,100,2.951285,gladimacowgirl,58,95,117.5,xbox,3)
+
+scala> auctionData.filter(line => line.contains("xbox")).count()
+
+ res3: Long = 2784  
+
+scala> auctionData.filter(line => line.contains("palm")).count() 
+
+res4: Long = 5924
+
+scala> val auctionDataFrame = spark.read.format("csv").option("inferSchema",true).load("hdfs://localhost:9000/spark_data/auctiondata.csv").toDF("auctionid","bid","bidtime","bidder","bidderrate","openbid","price","item","daystolive")
 
 | auctionid|  bid| bidtime|       bidder|bidderrate|openbid|price|   item|daystolive|
 
