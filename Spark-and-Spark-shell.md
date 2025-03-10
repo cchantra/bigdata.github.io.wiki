@@ -365,15 +365,15 @@ scala> bankDataFrame.filter($"marital" === "single").write.parquet("/spark_data/
 
 3. Find the important characteristics of the deposited client?
 
- *   Average balance value?
+-Average balance value?
 
-*     Contact duration must be at least?
+-Contact duration must be at least?
 
-*     has loan or not?
+-has loan or not?
 
-*     average age?
+-average age?
 
-*     previous campaign participation affects the current campaign deposit or not?
+-previous campaign participation affects the current campaign deposit or not?
 
 
 ## Tutorial:
