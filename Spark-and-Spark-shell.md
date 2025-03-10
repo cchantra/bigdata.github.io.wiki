@@ -288,7 +288,7 @@ hdfs dfs -cat  /spark_data/results/json/xbox/part-00000-8e8636d7-8cf0-4900-bad2-
 Now your task:  bank.csv
 
 ```
-wget  https://www.cpe.ku.ac.th/~cnc/bank.csv
+wget   https://raw.githubusercontent.com/cchantra/bigdata.github.io/refs/heads/master/spark/bank.csv
 ```
 
 Attribute Information:
@@ -308,7 +308,7 @@ Attribute Information:
 
 * housing (has housing loan?'no','yes','unknown')
 
-* -loan (has personal loan?'no','yes','unknown')
+* loan (has personal loan?'no','yes','unknown')
 
 * About current campaign:
 
@@ -340,13 +340,8 @@ bin/spark-shell
 ```
 
 ```console
-scala> val bankDataFrame = spark.read.format("csv").option("inferSchema",true).
-
-load("/spark_data/bank.csv").toDF("age","job","marital","education","default","balance",
-
-"housing","loan","contact","day","month","duration","campaign","pdays","previous",
-
-"poutcome","deposit")
+scala> val bankDataFrame = spark.read.format("csv").option("inferSchema",true).load("/spark_data/bank.csv").toDF("age","job","marital","education","default","balance",
+"housing","loan","contact","day","month","duration","campaign","pdays","previous","poutcome","deposit")
 
 scala> bankDataFrame.filter($"age" < 30).show()
 
