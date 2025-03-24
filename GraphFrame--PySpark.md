@@ -20,7 +20,7 @@ jar xf  graphframes-0.8.2-spark3.1-s_2.12.jar
 You get the folder graphframes under /home/hadoop
 
 ```
-cp graphframes-0.8.2-spark3.1-s_2.12.jar /home/hadoop/spark/jar
+mv graphframes-0.8.2-spark3.1-s_2.12.jar /home/hadoop/spark/jar
 ```
 
 
@@ -29,12 +29,24 @@ Next,
 use jars.tar.gz given below.  
 
 ```
-wget https://github.com/cchantra/bigdata.github.io/blob/master/spark/jars.tar.gz
+wget https://github.com/cchantra/bigdata.github.io/raw/refs/heads/master/spark/jars.tar.gz
 ```
+
 
 untar it  and copy to /home/hadoop/.ivy2/jars
 
+```
+tar xvf jars.tar.gz
+```
+
+```
+mkdir -p ~/.ivy2/jars
+mv jars ~/.ivy2/jars
+```
+
+
 (* ./ivy2/jars may be created ** if not exists.)
+
 
 (it is the default cache.  ".ivy2/jars" to store downloaded dependency)
 
@@ -49,9 +61,31 @@ in /home/hadoop/spark/conf/spark-env.sh add the line.
 (if not exist, create one by
 
 ```
-cp spark-env.sh.template  spark-env.sh)
+cp /home/hadoop/spark/conf/spark-env.sh.template  /home/hadoop/spark/conf/spark-env.sh
+```
 
-export PYTHONPATH=$PYTHONPATH:/home/hadoop/.ivy2/jars:/home/hadoop/graphframes:.
+obtain the library
+
+```
+wget https://github.com/cchantra/bigdata.github.io/raw/refs/heads/master/spark/graphframes-0.8.2-spark3.1-s_2.12.jar
+```
+
+move to spark folder
+
+```
+mv graphframes-0.8.2-spark3.1-s_2.12.jar ~/spark/jars
+
+```
+add the line `vi /home/hadoop/spark/conf/spark-env.sh`
+
+
+
+```
+
+export PYTHONPATH=$PYTHONPATH:/home/hadoop/.ivy2/jars:/home/hadoop/spark/jars:.
+export PATH=$PATH:/home/hadoop/.local/bin
+export SPARK_HOME=/home/hadoop/spark
+export PYTHONPATH=$SPARK_HOME/python:$SPARK_HOME/python/lib/py4j-0.10.8.1-src.zip:$PYTHONPATH
 ```
 
 Invoke pyspark at the current directory where your graphframes folder is below.
@@ -63,7 +97,7 @@ OR   *** This does not work any more since  it's repo is down ***
 you can put option port if you have problem with port conflict.
 ```
 
-pyspark --jars   /path/to/graphframes-0.8.2-spark3.1-s_2.12.jar --conf spark.ui.port=4099
+pyspark --jars   /home/hadoop/spark/jars/graphframes-0.8.2-spark3.1-s_2.12.jar --conf spark.ui.port=4099
 
  ```
 
@@ -115,29 +149,17 @@ create nodes dataframe
 ['id', 'name', 'firstname', 'age'])
 
 >> e = spark.createDataFrame([('1', '2', 'friend'),
-
 ('2', '1', 'friend'),
-
 ('3', '1', 'friend'),
-
 ('1', '3', 'friend'),
-
 ('2', '3', 'follows'),
-
 ('3', '4', 'friend'),
-
 ('4', '3', 'friend'),
-
 ('5', '3', 'friend'),
-
 ('3', '5', 'friend'),
-
 ('4', '5', 'follows'),
-
 ('98', '99', 'friend'),
-
 ('99', '98', 'friend')],
-
 ['src', 'dst', 'type'])
 
 >>> g = GraphFrame(v, e)
@@ -160,31 +182,23 @@ degrees
 ```console
 #show indegree
 
->>>
+>>> g.inDegrees.show()
 
- 
 
 +---+--------+
 
++---+--------+
 | id|inDegree|
-
 +---+--------+
-
-|  3|       4|
-
-| 98|       1|
-
-| 99|       1|
-
-|  5|       2|
-
 |  1|       2|
-
-|  4|       1|
-
 |  2|       1|
-
+|  3|       4|
+|  4|       1|
+|  5|       2|
+| 98|       1|
+| 99|       1|
 +---+--------+
+
 
 #count edges with "follow" label
 
@@ -195,65 +209,40 @@ degrees
 >>> g.vertices.show()
 
 +---+------+---------+---+
-
 | id|  name|firstname|age|
-
 +---+------+---------+---+
-
 |  1|Carter|  Derrick| 50|
-
 |  2|   May|  Derrick| 26|
-
 |  3| Mills|     Jeff| 80|
-
 |  4|  Hood|   Robert| 65|
-
 |  5| Banks|     Mike| 93|
-
 | 98|  Berg|      Tim| 28|
-
 | 99|  Page|    Allan| 16|
-
 +---+------+---------+---+
 
 >>> g.edges.show()
 
- 
-
+ +---+---+-------+
+|src|dst|   type|
 +---+---+-------+
-
 |  1|  2| friend|
-
 |  2|  1| friend|
-
 |  3|  1| friend|
-
 |  1|  3| friend|
-
 |  2|  3|follows|
-
 |  3|  4| friend|
-
 |  4|  3| friend|
-
 |  5|  3| friend|
-
 |  3|  5| friend|
-
 |  4|  5|follows|
-
 | 98| 99| friend|
-
 | 99| 98| friend|
-
 +---+---+-------+
 
 #sort graph
 
 >>> inDegreeDF=g.inDegrees
-
 >>> outDegreeDF=g.outDegrees
-
 >>> degreeDF=g.degrees
 
 >>>
@@ -284,27 +273,17 @@ degrees
 
 >>> outDegreeDF.sort(['outDegree'],ascending=[0]).show()
 
-+---+---------+
-
-| id|outDegree|
-
-+---+---------+
-
-|  3|        3|
-
-|  4|        2|
-
-|  1|        2|
-
-|  2|        2|
-
-| 99|        1|
-
-|  5|        1|
-
-| 98|        1|
-
-+---+---------+
++---+--------+
+| id|inDegree|
++---+--------+
+|  3|       4|
+|  1|       2|
+|  5|       2|
+|  2|       1|
+|  4|       1|
+| 98|       1|
+| 99|       1|
++---+--------+
 ```
 
 
@@ -334,35 +313,23 @@ Example: Page rank
 #find page rank
 
 >>> results = g.pageRank(resetProbability=0.01, maxIter=20)
-
 >>> results.vertices.select("id", "pagerank").show()
 
 +---+-------------------+
-
 | id|           pagerank|
-
 +---+-------------------+
-
-|  1|  0.890802837490737|
-
 |  3| 1.9926565142372492|
-
-|  2|0.45093462280858443|
-
-|  4|   0.66757817627641|
-
 | 98| 1.0000000000000004|
-
-|  5| 0.9980278491870183|
-
 | 99| 1.0000000000000004|
-
+|  5| 0.9980278491870183|
+|  1|  0.890802837490737|
+|  4|   0.66757817627641|
+|  2|0.45093462280858443|
 +---+-------------------+
 
 # Run PageRank personalized for vertex "1"
 
 >>> results3 = g.pageRank(resetProbability=0.15, maxIter=10, sourceId="1")
-
 >>> results3.vertices.select("id", "pagerank").show()
 
  +---+-------------------+
@@ -393,26 +360,16 @@ Example: Page rank
 
 >>> results.vertices.select("id", "pagerank").show()
 
- +---+------------------+
-
-| id|          pagerank|
-
 +---+------------------+
-
+| id|          pagerank|
++---+------------------+
 |  1|0.9055074972891308|
-
 |  3| 1.853919642738813|
-
 |  2|0.5377967999474921|
-
 |  4|0.6873519241384106|
-
 | 98|1.0225331112091938|
-
 |  5|0.9703579134677663|
-
 | 99|1.0225331112091938|
-
 +---+------------------+
 
 ```
@@ -429,53 +386,32 @@ GraphFrame motif finding uses a simple Domain-Specific Language (DSL) for expres
 ## motif finding
 
 >>> from graphframes.examples import Graphs
-
 >>> g = Graphs(sqlContext).friends()  # Get example graph
-
 >>> g.edges.show()
 
- +---+---+------------+
-
-|src|dst|relationship|
-
+ 
 +---+---+------------+
-
+|src|dst|relationship|
++---+---+------------+
 |  a|  b|      friend|
-
 |  b|  c|      follow|
-
 |  c|  b|      follow|
-
 |  f|  c|      follow|
-
 |  e|  f|      follow|
-
 |  e|  d|      friend|
-
 |  d|  a|      friend|
-
 +---+---+------------+
 
 >>> g.vertices.show()
-
- +---+-------+---+
-
-| id|   name|age|
-
 +---+-------+---+
-
+| id|   name|age|
++---+-------+---+
 |  a|  Alice| 34|
-
 |  b|    Bob| 36|
-
 |  c|Charlie| 30|
-
 |  d|  David| 29|
-
 |  e| Esther| 32|
-
 |  f|  Fanny| 36|
-
 +---+-------+---+
 
  # Search for pairs of vertices with edges in both directions between them.
@@ -485,15 +421,10 @@ GraphFrame motif finding uses a simple Domain-Specific Language (DSL) for expres
 >>> motifs.show()
 
 +----------------+--------------+----------------+--------------+
-
 |               a|             e|               b|            e2|
-
 +----------------+--------------+----------------+--------------+
-
-|[c, Charlie, 30]|[c, b, follow]|    [b, Bob, 36]|[b, c, follow]|
-
-|    [b, Bob, 36]|[b, c, follow]|[c, Charlie, 30]|[c, b, follow]|
-
+|{c, Charlie, 30}|{c, b, follow}|    {b, Bob, 36}|{b, c, follow}|
+|    {b, Bob, 36}|{b, c, follow}|{c, Charlie, 30}|{c, b, follow}|
 +----------------+--------------+----------------+--------------+
 
  # More complex queries can be expressed by applying filters.
@@ -501,13 +432,9 @@ GraphFrame motif finding uses a simple Domain-Specific Language (DSL) for expres
 >>> motifs.filter("b.age > 30").show()
 
 +----------------+--------------+------------+--------------+
-
 |               a|             e|           b|            e2|
-
 +----------------+--------------+------------+--------------+
-
-|[c, Charlie, 30]|[c, b, follow]|[b, Bob, 36]|[b, c, follow]|
-
+|{c, Charlie, 30}|{c, b, follow}|{b, Bob, 36}|{b, c, follow}|
 +----------------+--------------+------------+--------------+
 
 ```
@@ -515,7 +442,6 @@ we can try to find the mutual friends for any pair of users a and c. In order to
 
 ```console
 >>> mutualFriends = g.find("(a)-[]->(b); (b)-[]->(c); (c)-[]->(b); (b)-[]->(a)").dropDuplicates()
-
 >>> mutualFriends.filter('a.id == 2 and c.id == 3').show()
 
 +--------------------+--------------------+--------------------+
@@ -783,19 +709,12 @@ LPA is a standard community detection algorithm for graphs. It is very inexpensi
 | id|        label|
 
 +---+-------------+
-
 |  b|1047972020224|
-
 |  e| 412316860416|
-
 |  a|1382979469312|
-
 |  f| 670014898176|
-
 |  d| 670014898176|
-
 |  c|1382979469312|
-
 +---+-------------+
 ```
 
@@ -809,23 +728,14 @@ Computes shortest paths from each vertex to the given set of landmark vertices, 
 >>> results.select("id", "distances").show()
 
 +---+----------------+
-
 | id|       distances|
-
 +---+----------------+
-
 |  b|              []|
-
 |  e|[d -> 1, a -> 2]|
-
 |  a|        [a -> 0]|
-
 |  f|              []|
-
 |  d|[d -> 0, a -> 1]|
-
 |  c|              []|
-
 +---+----------------+
 ```
 
@@ -877,19 +787,12 @@ msgToDst = AM.src["age"]
 | id|summedAges|
 
 +---+----------+
-
 |  f|        62|
-
 |  e|        65|
-
 |  d|        66|
-
 |  c|       108|
-
 |  b|        94|
-
 |  a|        65|
-
 +---+----------+
 ```
 
@@ -898,7 +801,13 @@ for invoking jupyter with pyspark
 ```
 PYSPARK_DRIVER_PYTHON=jupyter PYSPARK_DRIVER_PYTHON_OPTS="notebook --no-browser" pyspark --py-files  graphframes-0.8.2-spark3.1-s_2.12.jar --jars graphframes-0.8.2-spark3.1-s_2.12.jar 
 
-wget https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/spark/graphframe.ipynb
+```
+Or if using jupyter-lab
+
+```
+PYSPARK_DRIVER_PYTHON=jupyter-lab PYSPARK_DRIVER_PYTHON_OPTS="notebook --no-browser" pyspark --py-files  graphframes-0.8.2-spark3.1-s_2.12.jar --jars graphframes-0.8.2-spark3.1-s_2.12.jar
+
+wget https://raw.githubusercontent.com/cchantra/bigdata.github.io/refs/heads/master/spark/graphframe.ipynb
 ```
 
 You can use tunnel jupyter port and then open jupyter notebook in your web browser.
