@@ -3,7 +3,11 @@
 download jars
 
 ```
-wget https://github.com/cchantra/bigdata.github.io/raw/refs/heads/master/spark/mysql.jar
+wget   https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.0.31/mysql-connector-j-8.0.31.jar -O mysql.jar
+```
+
+```
+mv mysql.jar /home/hadoop/spark/jars
 ```
 
 Then
