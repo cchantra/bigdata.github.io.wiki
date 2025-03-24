@@ -20,7 +20,7 @@ jar xf  graphframes-0.8.2-spark3.1-s_2.12.jar
 You get the folder graphframes under /home/hadoop
 
 ```
-mv graphframes-0.8.2-spark3.1-s_2.12.jar /home/hadoop/spark/jar
+mv graphframes-0.8.2-spark3.1-s_2.12.jar /home/hadoop/spark/jars
 ```
 
 
