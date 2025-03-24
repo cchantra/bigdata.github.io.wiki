@@ -258,6 +258,16 @@ Configuration file '/etc/mysql/my.cnf.fallback'
 
 *** my.cnf.fallback (Y/I/N/O/D/Z) [default=N] ? Y
 ```
+# Install mySQL 5.7
+
+```
+wget https://dev.mysql.com/get/mysql-apt-config_0.8.12-1_all.deb
+sudo dpkg -i mysql-apt-config_0.8.12-1_all.deb
+
+```
+select
+
+Bionic -> MySQL Server and Cluster -> mysql-5.7 -> ok
 
 
 # connect with MySQL and create database
