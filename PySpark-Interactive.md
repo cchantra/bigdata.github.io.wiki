@@ -159,106 +159,8 @@ exit()
 
 
 
-For below example only, it reads data from mysql table ****
-
-*** or you can skip to Section Managing  Text **=========
-
-Note: you have to use mysql version 5.7. Please follows the instruction below to remove version 8.0
-
-and install it.
-
-```
-sudo apt-get purge mysql-server mysql-client mysql-common mysql-server
-```
-
-if prompted,.....
-
-```console
-...
-
-Configuration file '/etc/mysql/conf.d/mysql.cnf'
-
- ==> Deleted (by you or by a script) since installation.
-
- ==> Package distributor has shipped an updated version.
-
-   What would you like to do about it ?  Your options are:
-
-    Y or I  : install the package maintainer's version
-
-    N or O  : keep your currently-installed version
-
-      D     : show the differences between the versions
-
-      Z     : start a shell to examine the situation
-
- The default action is to keep your current version.
-
-*** mysql.cnf (Y/I/N/O/D/Z) [default=N] ? Y
-
-Installing new version of config file /etc/mysql/conf.d/mysql.cnf ...
-
-Configuration file '/etc/mysql/my.cnf.fallback'
-
- ==> Deleted (by you or by a script) since installation.
-
- ==> Package distributor has shipped an updated version.
-
-   What would you like to do about it ?  Your options are:
-
-    Y or I  : install the package maintainer's version
-
-    N or O  : keep your currently-installed version
-
-      D     : show the differences between the versions
-
-      Z     : start a shell to examine the situation
-
- The default action is to keep your current version.
-
-*** my.cnf.fallback (Y/I/N/O/D/Z) [default=N] ? YConfiguration file '/etc/mysql/conf.d/mysql.cnf'
-
- ==> Deleted (by you or by a script) since installation.
-
- ==> Package distributor has shipped an updated version.
-
-   What would you like to do about it ?  Your options are:
-
-    Y or I  : install the package maintainer's version
-
-    N or O  : keep your currently-installed version
-
-      D     : show the differences between the versions
-
-      Z     : start a shell to examine the situation
-
- The default action is to keep your current version.
-
-*** mysql.cnf (Y/I/N/O/D/Z) [default=N] ? Y
-
-Installing new version of config file /etc/mysql/conf.d/mysql.cnf ...
-
-Configuration file '/etc/mysql/my.cnf.fallback'
-
- ==> Deleted (by you or by a script) since installation.
-
- ==> Package distributor has shipped an updated version.
-
-   What would you like to do about it ?  Your options are:
-
-    Y or I  : install the package maintainer's version
-
-    N or O  : keep your currently-installed version
-
-      D     : show the differences between the versions
-
-      Z     : start a shell to examine the situation
-
- The default action is to keep your current version.
-
-*** my.cnf.fallback (Y/I/N/O/D/Z) [default=N] ? Y
-```
-# Install mySQL 5.7
+ 
+# Install mySQL 8.0
 
 ```
 wget https://dev.mysql.com/get/mysql-apt-config_0.8.12-1_all.deb
@@ -267,16 +169,38 @@ sudo dpkg -i mysql-apt-config_0.8.12-1_all.deb
 ```
 select
 
-Bionic -> MySQL Server and Cluster -> mysql-5.7 -> ok
+Bionic -> MySQL Server and Cluster -> mysql-8.0 -> ok
 
 ```
-sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 467B942D3A79BD29
-apt-get update
+
+sudo apt-get update
 ```
+
+run
+
+```
+sudo apt install mysql-server
+
+```
+
+make as a service
+
+```
+sudo systemctl start mysql.service
+```
+
+run 
+
+```
+mysql_secure_installation
+```
+
+to config password. my case :  I set  root password is : "password"
+
 
 # connect with MySQL and create database
 
- my machine for root : "password"
+my machine for root : "password"
 
 ```console
 $ mysql -u root -p
@@ -351,7 +275,7 @@ Or you can use mysql jdbc driver from previous Hive work and copy to this folder
 or official site (make sure you select version 5.x>
 
 ```
-wget http://www.java2s.com/Code/JarDownload/mysql/mysql.jar.zip 
+wget  https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.0.31/mysql-connector-j-8.0.31.jar
 ```
 
 
