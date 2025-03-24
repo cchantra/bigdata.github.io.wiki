@@ -1,5 +1,13 @@
 # Run  pyspark
 
+download jars
+
+```
+wget https://github.com/cchantra/bigdata.github.io/raw/refs/heads/master/spark/mysql.jar
+```
+
+Then
+
 ```
 ./bin/pyspark --jars jars/mysql.jar
 ```
