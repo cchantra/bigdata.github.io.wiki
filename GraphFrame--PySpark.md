@@ -58,7 +58,7 @@ add pythonpath
 
 in /home/hadoop/spark/conf/spark-env.sh add the line.
 
-(if not exist, create one by
+(if `/home/hadoop/spark/conf/spark-env.sh` not exist, create one by
 
 ```
 cp /home/hadoop/spark/conf/spark-env.sh.template  /home/hadoop/spark/conf/spark-env.sh
