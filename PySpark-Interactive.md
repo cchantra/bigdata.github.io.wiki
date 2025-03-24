@@ -276,9 +276,9 @@ or official site (make sure you select version 8.x>
 wget  https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.0.31/mysql-connector-j-8.0.31.jar
 ```
 
-
 ```
-unzip mysql.jar.zip 
+mv mysql-connector-j-8.0.31.jar mysql.jar
+
 ```
 
 Then move mysql.jar to where CLASSPATH is. 
