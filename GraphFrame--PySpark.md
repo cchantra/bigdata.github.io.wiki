@@ -133,19 +133,12 @@ create nodes dataframe
 >>> #construct graphframe
 
 >>v = spark.createDataFrame([('1', 'Carter', 'Derrick', 50),
-
 ('2', 'May', 'Derrick', 26),
-
 ('3', 'Mills', 'Jeff', 80),
-
 ('4', 'Hood', 'Robert', 65),
-
 ('5', 'Banks', 'Mike', 93),
-
 ('98', 'Berg', 'Tim', 28),
-
 ('99', 'Page', 'Allan', 16)],
-
 ['id', 'name', 'firstname', 'age'])
 
 >> e = spark.createDataFrame([('1', '2', 'friend'),
@@ -273,17 +266,17 @@ degrees
 
 >>> outDegreeDF.sort(['outDegree'],ascending=[0]).show()
 
-+---+--------+
-| id|inDegree|
-+---+--------+
-|  3|       4|
-|  1|       2|
-|  5|       2|
-|  2|       1|
-|  4|       1|
-| 98|       1|
-| 99|       1|
-+---+--------+
++---+---------+
+| id|outDegree|
++---+---------+
+|  3|        3|
+|  1|        2|
+|  2|        2|
+|  4|        2|
+|  5|        1|
+| 98|        1|
+| 99|        1|
++---+---------+
 ```
 
 
