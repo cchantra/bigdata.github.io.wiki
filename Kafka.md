@@ -249,8 +249,8 @@ wget  https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/kafka/
 ```
 Open in jupyter notebook
 
-Open jupyer notebook and open test_kafka_producer.ipynb 
-and test_kafka_producer_consumer.ipynb 
+Open jupyer notebook and open test_kafka_producer_new2.ipynb 
+and test_kafka_producer_consumer_new2.ipynb 
  on your webbrowser  
  
 Optional: you can try to download monitoring tool for kafka: e.g.
