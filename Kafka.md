@@ -66,7 +66,7 @@ To run it: start zookeeper, start kafka server
 
 (full download page. https://kafka.apache.org/downloads)
 
-The latest version is 3.7. I haven't tried it yet, though.
+The latest version is 4.0. I haven't tried it yet, though.
 
 ```console
 wget  https://archive.apache.org/dist/kafka/2.4.1/kafka_2.11-2.4.1.tgz
