@@ -243,9 +243,9 @@ pip3 install bs4 --user
 you can download python notebook file:
 
 ```
-wget  https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/kafka/test_kafka_prod_consumer_new.ipynb
+wget  https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/kafka/test_kafka_prod_consumer_new2.ipynb
 
-wget  https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/kafka/test_kafka_producer_new.ipynb
+wget  https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/kafka/test_kafka_producer_new2.ipynb
 ```
 Open in jupyter notebook
 
