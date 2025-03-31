@@ -73,7 +73,7 @@ wget  https://archive.apache.org/dist/kafka/2.4.1/kafka_2.11-2.4.1.tgz
 
 tar xvf kafka_2.11-2.4.1.tgz 
 
-mv   kafka_2.11-2.4.1.tgz  kafka
+mv   kafka_2.11-2.4.1  kafka
 
 ```
 
