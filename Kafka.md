@@ -129,16 +129,7 @@ $Created topic "test"
 ```
 
 
-Note: parameters
-
-```
-
-kafkaStream = KafkaUtils.createStream(streamingContext, \
-
-     [ZK quorum], [consumer group id], [per-topic number of Kafka partitions to consume])
-```
-
-(https://spark.apache.org/docs/1.3.1/streaming-kafka-integration.html)
+ 
 
  
 
