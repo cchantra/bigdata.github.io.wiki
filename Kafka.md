@@ -257,5 +257,7 @@ http://www.kafkatool.com/download.html
 # References:
 
 https://gist.github.com/rmoff/fb033086b285655ffe7f9ff0582dedbf
+
 https://www.conduktor.io/kafka/kafka-topics-cli-tutorial/
+
 https://kafka.apache.org/quickstart
