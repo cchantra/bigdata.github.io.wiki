@@ -152,7 +152,7 @@ test
  
 2. sending message from producer
 
-at another terminal
+at another terminal (for 2.7+)
 
 ```console
 bin/kafka-console-producer.sh  --bootstrap-server  localhost:9092 --topic test
@@ -162,7 +162,12 @@ bin/kafka-console-producer.sh  --bootstrap-server  localhost:9092 --topic test
 >World
 
 ```
+
+(for 2.4-)
  
+```
+bin/kafka-console-producer.sh --broker-list localhost:9092 --topic test
+```
 
 --Messages are stored locally on your disk. You can learn about the path of it by checking the value of log.dirs in config/server.properties file. By default they are set to /tmp/kafka-logs/
 Look at  server.properties
@@ -217,7 +222,7 @@ cd  kafka
 
 bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test --from-beginning
 ```
- 
+  
 <img width="902" alt="Screen Shot 2567-04-02 at 06 09 23" src="https://github.com/cchantra/bigdata.github.io/assets/9667857/e50f6b4d-1a83-4b2e-9631-eec0138bd031">
 
 4. Consider python : Recipe alert system.
