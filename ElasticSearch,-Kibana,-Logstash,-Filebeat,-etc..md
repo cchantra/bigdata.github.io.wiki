@@ -253,7 +253,7 @@ curl -X PUT 'localhost:9200/app/users/4' -H 'Content-Type: application/json' -d 
   "id": 4,
   "username": "john",
   "last_login": "2018-01-25 12:34:56"
-}
+}'
 ```
 
 ```console
