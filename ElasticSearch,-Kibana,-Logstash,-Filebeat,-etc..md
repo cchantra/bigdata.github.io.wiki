@@ -217,7 +217,7 @@ Allow port:
 sudo ufw allow 5601/tcp
 ```
 
-Then tunnel to  localhost port 5601 to university firewall
+Then tunnel to  localhost port 5601 to university firewall from your machine
 
 ```
 ssh -N -L 5601:localhost:5601 hadoop@10.3.133.xx   -vv
