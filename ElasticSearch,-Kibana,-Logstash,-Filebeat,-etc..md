@@ -103,7 +103,7 @@ check problem if service is not started
 
 ```
 
-sudo journalctl -u kibana.service -b
+sudo journalctl -u elastic.service -b
 ```
 <img width="809" alt="Screen Shot 2567-04-22 at 16 23 49" src="https://github.com/cchantra/bigdata.github.io/assets/9667857/fe7259fb-057d-4ce1-9127-6a00135bf9fc">
 
