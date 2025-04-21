@@ -693,7 +693,7 @@ Rerun filebeat
 
 
 ```
-./filebeat -e -c filebeat.yml -d &quot;publish&quot;</span></p><br /></b>
+./filebeat -e -c filebeat.yml -d  "publish"
 ```
 
  the geoip plugin looks up IP addresses, derives geographic location information from the addresses, and adds that location information to the logs.
