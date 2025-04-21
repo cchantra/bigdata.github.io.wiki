@@ -373,7 +373,7 @@ get the data
 ```
 wget   https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/elasticsearch/data/shakespeare_6.0.json
  
-wget  https://raw.githubusercontent.com/cchantra/bigdata.github.io/master/elasticsearch/data/logs.jsonl
+wget  https://raw.githubusercontent.com/cchantra/bigdata.github.io/refs/heads/master/elasticsearch/data/logs_mod.jsonl
 wget https://download.elastic.co/demos/kibana/gettingstarted/accounts.zip
 
 ```
@@ -390,6 +390,10 @@ Try complicated search, full text search, phase search, highlightsearch, analyti
 (For analytics, you may need to enable fielddata = True. See https://www.elastic.co/guide/en/elasticsearch/reference/5.0/fielddata.html 
 
 Create the mapping as follows. (note** remove 'doc' for version 7.xx)
+
+use devtool http://localhost:5601/app/dev_tools#/console?_g=()
+
+copy each one and run it one by one
 
 ```
 PUT /shakespeare
