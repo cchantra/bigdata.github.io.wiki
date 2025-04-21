@@ -63,7 +63,7 @@ Environment=ES_PATH_CONF=/home/hadoop/elasticsearch/config
 
 Environment=ES_HEAP_SIZE=512M
 
-Environment=ES_JAVA_OPTS=-Xmx2g -Xmsm2g
+Environment=ES_JAVA_OPTS=-Xmx2g -Xms2g
 
 Type=simple
 
