@@ -20,11 +20,11 @@ install  and run them.
 `tar xvf elasticsearch-7.12.0-linux-x86_64.tar.gz`
 
 
-` mv elasticsearch-7.12.0 elasticsearch`
+
 
 * rename folders
-
-`cd elasticsearch`
+ 
+` mv elasticsearch-7.12.0 elasticsearch`
 
 Run Test elastic.
 
