@@ -143,7 +143,7 @@ Must be the same version as elastic installed
 (https://www.elastic.co/downloads/kibana)
 
 ```
-wget https://artifacts.elastic.co/downloads/kibana/kibana-7.17.10-linux-x86_64.tar.gz  
+wget https://artifacts.elastic.co/downloads/kibana/kibana-7.12.0-linux-x86_64.tar.gz
 ```
 Or I used
 
@@ -220,7 +220,7 @@ sudo ufw allow 5601/tcp
 Then tunnel to  localhost port 5601 to university firewall
 
 ```
-ssh -N -L 5601:localhost:5601 [hadoop@10.3.133.xx](mailto:hadoop@10.3.133.xx)  -vv
+ssh -N -L 5601:localhost:5601 hadoop@10.3.133.xx   -vv
 ```
 
 Navigate to : see the sample dashboard
