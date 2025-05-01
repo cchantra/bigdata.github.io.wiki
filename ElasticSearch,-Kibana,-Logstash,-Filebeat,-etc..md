@@ -149,7 +149,7 @@ Or I used
 
 ```
 wget https://artifacts.elastic.co/downloads/kibana/kibana-7.12.0-linux-x86_64.tar.gz
-tar xvf  kibana/kibana-7.12.0-linux-x86_64.tar.gz
+tar xvf  kibana-7.12.0-linux-x86_64.tar.gz
 
 mv  kibana-7.12.0-linux-x86_64 kibana
 cd kibana
