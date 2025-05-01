@@ -26,18 +26,18 @@ install  and run them.
  
 ` mv elasticsearch-7.12.0 elasticsearch`
 
-Run Test elastic.
+Test elasticsearch.
 
 ```
-cd elastic
+cd elasticsearch
 
-bin/elastic
+bin/elasticsearch
 ```
 
 or run as daemon
 
 ```
-bin/elastic -d -p pid
+bin/elasticsearch -d -p pid
 ```
 
 or run as a service
