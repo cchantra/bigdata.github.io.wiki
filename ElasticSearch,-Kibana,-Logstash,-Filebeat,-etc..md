@@ -163,6 +163,8 @@ vi config/kibana.yml
 uncomment the line to link with elastic search
 
 ```
+server.host: "0.0.0.0"
+
 elasticsearch.hosts: ["http://localhost:9200"]
 
 server.ssl.enabled: false
@@ -185,7 +187,7 @@ User=hadoop
 Group=hadoop
 #User=root
 #Group=root
-ExecStart=/home/hadoop/kibana/bin/kibana -c /home/hadoop/kibana/config/kibana.yml  # location of your kibana
+ExecStart=/home/hadoop/kibana/bin/kibana -c /home/hadoop/kibana/config/kibana.yml
 Restart=always
 
 [Install]
