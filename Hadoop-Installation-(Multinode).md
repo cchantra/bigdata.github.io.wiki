@@ -237,7 +237,7 @@ Edit mapred-site.xml
   <name>yarn.nodemanager.aux-services</name>
   <value>mapreduce_shuffle</value>
  </property>
-<!-- below is not necessary –>
+ 
  <property>
  <name>mapreduce.map.memory.mb</name>
 <value>4096</value>
