@@ -13,15 +13,13 @@ After configuring hadoop successfully on your linux system. Download latest hive
 
 `wget https://downloads.apache.org/hive/hive-3.1.2/apache-hive-3.1.2-bin.tar.gz `
 
-We used 2.3.9 version.
-
-`wget https://archive.apache.org/dist/hive/hive-2.3.9/apache-hive-2.3.9-bin.tar.gz`
+ 
 
 
 then
 ```
-tar xzf apache-hive-2.3.9-bin.tar.gz
-mv apache-hive-2.3.9-bin hive
+tar xzf apache-hive-3.1.2-bin.tar.gz
+mv apache-hive-3.1.2-bin hive
 ```
 
 Setup Environment Variables
@@ -54,11 +52,11 @@ $HADOOP_HOME/bin/hadoop fs -chmod g+w /tmp
 $HADOOP_HOME/bin/hadoop fs -chmod g+w /user1/hive/warehouse
 ```
 
-**For conflicting version of guava.jar, (for hive 2.3.9 ;copy from hadoop )
+**For conflicting version of guava.jar, (for hive  3.1.2 ;copy from hadoop )
 
 ```
 cp /home/hadoop/hadoop/share/hadoop/common/lib/guava-27.0-jre.jar /home/hadoop/hive/lib
-rm /home/hadoop/hive/lib/guava-14.0.1.jar
+rm /home/hadoop/hive/lib/guava-<oldone>.jar
 ```
 
 Now, let's start using hive using following command.
