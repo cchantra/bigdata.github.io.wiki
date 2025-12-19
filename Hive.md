@@ -306,7 +306,7 @@ sudo mysql
 Then type the following mysql command.
 
 ```
-ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password'
+ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
 ```
 
 (In my case I use password 'password')
