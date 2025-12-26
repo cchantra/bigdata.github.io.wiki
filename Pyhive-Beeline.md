@@ -11,6 +11,8 @@ https://mapr.com/docs/51/Hive/UsingMySQLfortheHiveMetas_29655346-d3e108.html
 
  
  * install python pip
+
+(python should be lower than 3.10)
  
  
  
