@@ -95,7 +95,7 @@ You get a grunt shell. The grunt shell allows you to execute PigLatin statements
 
 let’s question the data. Before we start asking questions, we need the data to be accessible in Pig.
 
-Download the data at https://github.com/rohitsden/pig-tutorial
+Download the data at  https://github.com/cchantra/bigdata.github.io/tree/master/pig
 
 Copy the data to hdfs 
 
