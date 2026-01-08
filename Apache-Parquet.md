@@ -20,11 +20,11 @@ File compression is the act of taking a file and making it smaller. In Parquet, 
 Parquet data can be compressed using these encoding methods:
 
 
-- Dictionary encoding: this is enabled automatically and dynamically for data with a small number of unique values.
+1. Dictionary encoding: this is enabled automatically and dynamically for data with a small number of unique values.
+2. Bit packing: Storage of integers is usually done with dedicated 32 or 64 bits per integer. This allows more efficient storage of small integers.
+3.Run length encoding (RLE): when the same value occurs multiple times, a single value is stored once along with the number of occurrences. 
 
-- Bit packing: Storage of integers is usually done with dedicated 32 or 64 bits per integer. This allows more efficient storage of small integers.
-
-- Run length encoding (RLE): when the same value occurs multiple times, a single value is stored once along with the number of occurrences. Parquet implements a combined version of bit packing and RLE, in which the encoding switches based on which produces the best compression results.
+Parquet implements a combined version of bit packing and RLE, in which the encoding switches based on which produces the best compression results.
 
 * Performance
 
@@ -52,25 +52,19 @@ Apache Parquet is part of the open-source Apache Hadoop ecosystem. Development e
 Data is often generated and more easily conceptualized in rows. We are used to thinking in terms of Excel spreadsheets, where we can see all the data relevant to a specific record in one neat and organized row. However, for large-scale analytical querying, columnar storage comes with significant advantages with regards to cost and performance.
 Complex data such as logs and [event streams](https://www.upsolver.com/blog/data-lake-approach-event-stream-analytics) would need to be represented as a table with hundreds or thousands of columns, and many millions of rows. Storing this table in a row based format such as CSV would mean:
 
-- Queries will take longer to run since more data needs to be scanned, rather than only querying the subset of columns we need to answer a query (which typically requires aggregating based on dimension or category)
-
-- Storage will be more costly since CSVs are not compressed as efficiently as Parquet
-
-Columnar formats provide better compression and improved performance out-of-the-box, and making query data vertically – column by column.
+1.   Queries will take longer to run since more data needs to be scanned, rather than only querying the subset of columns we need to answer a query (which typically requires aggregating based on dimension or category)
+2. Storage will be more costly since CSVs are not compressed as efficiently as Parquet.
+3. Columnar formats provide better compression and improved performance out-of-the-box, and making query data vertically – column by column.
 
 
 * Parquet metadata
 
 
-- Version (of Parquet format)
-
-- Data Schema
-
-- Column metadata (type, number of values, location, encoding)
-
-- Number of row groups
-
-- Additional key-value pairs
+1.  Version (of Parquet format)
+2. Data Schema
+3. Column metadata (type, number of values, location, encoding)
+4. Number of row groups
+5. Additional key-value pairs
 
 
 <img width="526" height="567" alt="Screen Shot 2569-01-09 at 01 22 31" src="https://github.com/user-attachments/assets/d8597120-fd1f-4d67-9344-6a79af28c488" />
