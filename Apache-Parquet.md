@@ -70,6 +70,6 @@ Complex data such as logs and [event streams](https://www.upsolver.com/blog/data
 <img width="526" height="567" alt="Screen Shot 2569-01-09 at 01 22 31" src="https://github.com/user-attachments/assets/d8597120-fd1f-4d67-9344-6a79af28c488" />
 
 
-[demo1](https://colab.research.google.com/drive/1Xb16czix106MEhjS37l0B4kTQ2WFx7ob)
+[parquet.ipynb](https://colab.research.google.com/drive/1Xb16czix106MEhjS37l0B4kTQ2WFx7ob)
 
-[demo2](https://colab.research.google.com/drive/1Bkd1jRhadk65sOy-pIttgRQaBqj3KtCM)
+[test_parquet.ipynb](https://colab.research.google.com/drive/1Bkd1jRhadk65sOy-pIttgRQaBqj3KtCM)
