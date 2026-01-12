@@ -194,6 +194,11 @@ mr-jobhistory-daemon.sh start historyserver
 
 **Compile Wordcount**
 
+get the source file
+
+```
+wget https://raw.githubusercontent.com/cchantra/bigdata.github.io/refs/heads/master/wordcount/WordCount.java
+```
 
 ref: (https://hadoop.apache.org/docs/r1.2.1/mapred_tutorial.html#Source+Code)
 
