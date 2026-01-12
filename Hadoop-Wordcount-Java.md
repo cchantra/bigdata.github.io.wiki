@@ -26,15 +26,15 @@ cp /home/hadoop/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.2.1.ja
 ```
  
 
-Now since this data on your local machine so copy these data files into HDFS. Run the following command:
-```
-hdfs dfs -copyFromLocal /home/hadoop/dft/4300.txt /dft
-```
-
-** make sure you have created /dft in hadoop file system first.
+create /dft in hadoop file system first.
 
 ``` 
 hdfs dfs -mkdir  /dft
+```
+
+Now since this data on your local machine so copy these data files into HDFS. Run the following command:
+```
+hdfs dfs -copyFromLocal /home/hadoop/dft/4300.txt /dft
 ```
 
 Check the contents of your directory:
