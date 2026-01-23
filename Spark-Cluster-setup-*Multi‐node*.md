@@ -241,6 +241,12 @@ spark.stop()
 <li data-start="5280" data-end="5323">
 <p data-start="5282" data-end="5323">Check <strong data-start="5288" data-end="5304">Spark Web UI</strong> → Jobs / Executors</p>
 </li>
+
+<img width="687" height="446" alt="Screen Shot 2569-01-23 at 13 50 11" src="https://github.com/user-attachments/assets/b4a27d37-7918-4e83-9c96-d8e59ef7513c" />
+
+
+<img width="685" height="326" alt="Screen Shot 2569-01-23 at 13 50 16" src="https://github.com/user-attachments/assets/9b32aeec-b4ed-4cd8-be07-ac491182ceff" />
+
 <li data-start="5324" data-end="5370">
 <p data-start="5326" data-end="5370">Confirm tasks are distributed across workers</p>
 </li>
