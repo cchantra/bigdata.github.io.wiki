@@ -194,6 +194,16 @@ c.NotebookApp.allow_remote_access = </span><span><span class="hljs-literal">True
 <h3 data-start="4577" data-end="4603">21. Allow Jupyter port</h3>
 <pre class="overflow-visible! px-0!" data-start="4605" data-end="4640"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(--spacing(9)+var(--header-height))] @w-xl/main:top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-bash"><span><span><span class="hljs-built_in">sudo</span></span><span> ufw allow 8887/tcp
 </span></span></code></div></div></pre>
+
+<img width="670" height="207" alt="Screen Shot 2569-01-23 at 13 44 41" src="https://github.com/user-attachments/assets/56a6a9a0-a5ad-48c9-a23f-3a2d6ca7c70c" />
+
+Run jupyter on master.
+Try to run the code example
+Note at “setMaster()” to set to run on this  cluster
+
+<img width="670" height="207" alt="Screen Shot 2569-01-23 at 13 44 41" src="https://github.com/user-attachments/assets/5a96d9bd-1171-4d65-9e69-364c320d59cc" />
+
+
 <hr data-start="4642" data-end="4645">
 <h2 data-start="4647" data-end="4686">Run Spark Job from Jupyter (Example)</h2>
 <h3 data-start="4688" data-end="4728">22. PySpark Example (Pi Calculation)</h3>
