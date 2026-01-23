@@ -235,6 +235,9 @@ count = spark.sparkContext \
 </span><span><span class="hljs-built_in">print</span></span><span>(</span><span><span class="hljs-string">"Pi is roughly %f"</span></span><span> % (</span><span><span class="hljs-number">4.0</span></span><span> * count / n))
 spark.stop()
 </span></span></code></div></div></pre>
+
+<img width="687" height="446" alt="Screen Shot 2569-01-23 at 13 50 11" src="https://github.com/user-attachments/assets/b4a27d37-7918-4e83-9c96-d8e59ef7513c" />
+
 <hr data-start="5258" data-end="5261">
 <h2 data-start="5263" data-end="5278">Verification</h2>
 <ul data-start="5280" data-end="5399">
@@ -242,7 +245,6 @@ spark.stop()
 <p data-start="5282" data-end="5323">Check <strong data-start="5288" data-end="5304">Spark Web UI</strong> → Jobs / Executors</p>
 </li>
 
-<img width="687" height="446" alt="Screen Shot 2569-01-23 at 13 50 11" src="https://github.com/user-attachments/assets/b4a27d37-7918-4e83-9c96-d8e59ef7513c" />
 
 
 <img width="685" height="326" alt="Screen Shot 2569-01-23 at 13 50 16" src="https://github.com/user-attachments/assets/9b32aeec-b4ed-4cd8-be07-ac491182ceff" />
