@@ -308,7 +308,7 @@ ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password
 
 Then type the following mysql command for (mysql v.8.x).
 ```
-ALTER USER '<USERNAME>'@'<HOST>' IDENTIFIED WITH caching_sha2_password BY '<PASSWORD>'
+ALTER USER 'root'@'localhost' IDENTIFIED WITH caching_sha2_password BY 'password'
 ```
 
 (In my case I use password 'password')
