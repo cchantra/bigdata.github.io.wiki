@@ -105,9 +105,8 @@ https://www.devart.com/dbforge/mysql/how-to-install-mysql-on-ubuntu/
 
 
 ```
-
-wget https://dev.mysql.com/get/mysql-apt-config_0.8.12-1_all.deb
-sudo dpkg -i mysql-apt-config_0.8.12-1_all.deb
+sudo apt install mysql-server
+ 
 
  
 sudo ufw allow mysql
@@ -119,7 +118,7 @@ and start service
 sudo systemctl start mysql
 ```
 
-Download mysql connector from hadoop user
+Download mysql connector from hadoop user; the following is for mysql version 5.1
 
 ```
 
@@ -129,6 +128,13 @@ tar xvf mysql-connector-java-5.1.48.tar.gz
 
 cp mysql-connector-java-5.1.48/mysql-connector-java-5.1.48.jar /home/hadoop/hive/lib/
 ```
+
+for mysql 8.4,
+
+```wget https://downloads.mysql.com/archives/get/p/3/file/mysql-connector-j_8.4.0-1ubuntu24.04_all.deb```
+
+the full list of jdbc archives is at https://downloads.mysql.com/archives/c-j/
+
 
 
 Set JAVA classpath to find the connector.
@@ -298,6 +304,7 @@ rm -rf metastore_db/
 
 Command to setup mysql root password
  
+* For mysql 5.1,
 
 https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-18-04)
 
@@ -311,9 +318,29 @@ Then type the following mysql command for (mysql v.5.x).
 ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
 ```
 
+
+* For mysql 8.4,
+
+```
+sudo mysql_secure_installation
+
+```
+
+Follow the prompts. When asked, VALIDATE PASSWORD component, answer No.
+When asked, LEVEL of password validation policy. Answer 0 (LOW). The rest uses default answer.'
+
+Then try enter mysql:
+
+```
+sudo mysql
+```
+
+
 Then type the following mysql command for (mysql v.8.x).
 ```
-ALTER USER 'root'@'localhost' IDENTIFIED WITH caching_sha2_password BY 'password'
+ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
+FLUSH PRIVILEGES;
+ 
 ```
 
 (In my case I use password 'password')
