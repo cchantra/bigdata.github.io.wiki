@@ -12,13 +12,13 @@ After configuring hadoop successfully on your linux system. Download latest hive
 `cd /home/hadoop`
 
 
-`wget https://downloads.apache.org/hive/hive-4.2.0/apache-hive-4.2.0-bin.tar.gz`
+`wget ftp://hadoop_ftp:hadoop@10.3.133.231/apache-hive-3.1.2-bin.tar.gz`
 
 
 then
 ```
-tar xzf apache-hive-4.2.0-bin.tar.gz
-mv apache-hive-4.2.0-bin hive
+tar xzf apache-hive-3.1.2-bin.tar.gz
+mv apache-hive-3.1.2-bin hive
 ```
 
 Setup Environment Variables
