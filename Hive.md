@@ -17,8 +17,8 @@ After configuring hadoop successfully on your linux system. Download latest hive
 
 then
 ```
-tar xzf apache-hive-3.1.2-bin.tar.gz
-mv apache-hive-3.1.2-bin hive
+tar xzf apache-hive-4.2.0-bin.tar.gz
+mv apache-hive-4.2.0-bin hive
 ```
 
 Setup Environment Variables
