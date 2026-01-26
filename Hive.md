@@ -99,11 +99,16 @@ for what is metastore for Hive and variety of metastore supports.
 
 https://support.rackspace.com/how-to/install-mysql-server-on-the-ubuntu-operating-system/
 
-You have to install mysql as a backend.
+You have to install mysql (v.5.x) as a backend.
+
+https://www.devart.com/dbforge/mysql/how-to-install-mysql-on-ubuntu/
+
 
 ```
-sudo apt-get update
-sudo apt-get install mysql-server
+
+wget https://dev.mysql.com/get/mysql-apt-config_0.8.12-1_all.deb
+sudo dpkg -i mysql-apt-config_0.8.12-1_all.deb
+
  
 sudo ufw allow mysql
 ```
