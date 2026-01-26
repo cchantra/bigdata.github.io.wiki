@@ -300,10 +300,15 @@ https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-
 sudo mysql
 ```
 
-Then type the following mysql command.
+Then type the following mysql command for (mysql v.5.x).
 
 ```
 ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
+```
+
+Then type the following mysql command for (mysql v.8.x).
+```
+ALTER USER '<USERNAME>'@'<HOST>' IDENTIFIED WITH caching_sha2_password BY '<PASSWORD>'
 ```
 
 (In my case I use password 'password')
