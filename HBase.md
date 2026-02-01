@@ -14,7 +14,7 @@ using  "wget" command, and extract it using the tar "zxvf" command. See the foll
 ```
 wget  http://archive.apache.org/dist/hbase/1.4.13/hbase-1.4.13-bin.tar.gz
 tar xvf hbase-1.4.13-bin.tar.gz
-mv hbase-1.4.13-bin hbase
+mv hbase-1.4.13 hbase
 ```
 
 Shift to super user mode and move the HBase folder to /usr/local as shown below.
@@ -99,7 +99,7 @@ Let us now check how HBase is installed in pseudo-distributed mode.
 
 Before proceeding with HBase, configure Hadoop and HDFS on your local system or on a remote system and make sure they are running. Stop HBase if it is running.
 
-Consdier hbase-site.xml
+Consider hbase-site.xml
 
 Edit hbase-site.xml file to add the following properties.
 
