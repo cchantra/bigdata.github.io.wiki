@@ -69,7 +69,7 @@ wget  https://archive.apache.org/dist/hadoop/common/hadoop-3.2.1/hadoop-3.2.1.ta
 (check the latest one in https://downloads.apache.org/hadoop/common/hadoop-3.2.1/)
 
 ```
-tar xzf hadoop-3.2.1.tar.gz
+tar xvf hadoop-3.2.1.tar.gz
 mv hadoop-3.2.1 hadoop
 ```
 
