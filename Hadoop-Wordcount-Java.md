@@ -18,7 +18,7 @@ wget ftp://hadoop_ftp:hadoop@10.3.133.231/bigdata/4300.txt
 Copy this file into any directory lets say it is: /home/hadoop/dft/4300.txt
 
 ```
-cd /home/hadoop 
+cd /home/hadoop/hadoop
 mkdir dft
 cd dft 
 wget https://raw.githubusercontent.com/cchantra/bigdata.github.io/refs/heads/master/wordcount/4300.txt
@@ -34,7 +34,7 @@ hdfs dfs -mkdir  /dft
 
 Now since this data on your local machine so copy these data files into HDFS. Run the following command:
 ```
-hdfs dfs -copyFromLocal /home/hadoop/dft/4300.txt /dft
+hdfs dfs -copyFromLocal /home/hadoop/hadoop/dft/4300.txt /dft
 ```
 
 Check the contents of your directory:
@@ -70,7 +70,7 @@ Please edit  `/home/hadoop/hadoop/etc/hadoop/mapred-site.xml`
 
 Now run your program:
 ```
-cd /home/hadoop/dft 
+cd /home/hadoop/hadoop/dft 
 
  hadoop jar ./hadoop-mapreduce-examples-3.2.1.jar wordcount /dft  /dft-output
 ```
