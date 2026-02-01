@@ -23,16 +23,29 @@ Optional
 made changes by add into the following command eg. to make passwordless, ….or more if desired
 
 ```
-c.NotebookApp.token = ''
+c.NotebookApp.token = '<token>'
 c.NotebookApp.password = u''
 c.NotebookApp.open_browser = False
 c.NotebookApp.port = 8887
 c.NotebookApp.ip = '0.0.0.0'
 c.NotebookApp.allow_origin = '*'
 c.NotebookApp.allow_remote_access = True
+c.NotebookApp.allow_origin='https://colab.research.google.com'
 ```
 
 (https://docs.jupyter.org/en/latest/use/jupyter-directories.html)
+
+
+To generate token, call python
+
+```
+ 
+
+# Generate a random token
+import secrets
+print(secrets.token_hex(24))
+```
+take this to <token> 
 
 You can make it as a service by following
 
@@ -76,5 +89,13 @@ ssh -L   8887:10.3.133.xx:8887 hadoop@10.3.133.xx
 ```
 
 then, goto http://localhost:8887
+
+To use with colab, goto menu  'connected to local runtime'
+
+Add the following link
+
+```
+http://localhost:8887/?token=<token>
+```
 
 
