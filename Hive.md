@@ -17,7 +17,7 @@ After configuring hadoop successfully on your linux system. Download latest hive
 
 then
 ```
-tar xzf apache-hive-3.1.2-bin.tar.gz
+tar xvf apache-hive-3.1.2-bin.tar.gz
 mv apache-hive-3.1.2-bin hive
 ```
 
@@ -132,8 +132,13 @@ cp mysql-connector-java-5.1.48/mysql-connector-java-5.1.48.jar /home/hadoop/hive
 for mysql 8.4,
 
 ```wget https://downloads.mysql.com/archives/get/p/3/file/mysql-connector-j_8.4.0-1ubuntu24.04_all.deb```
+```
+dpkg --extract mysql-connector-j_8.4.0-1ubuntu24.04_all.deb mysql-extract
 
-the full list of jdbc archives is at https://downloads.mysql.com/archives/c-j/
+cp /usr/share/java/mysql-connector-java-8.4.0.jar  /home/hadoop/hive/lib/
+```
+
+Note:the full list of jdbc archives is at https://downloads.mysql.com/archives/c-j/
 
 
 
@@ -158,7 +163,7 @@ Preliminary: Create hive-site.xml to set backend to mysql
 create file  `/home/hadoop/hive/conf/hive-site.xml`
 
 add the following lines. 
-You may change mysql password properly. Here I use user name ‘root’ and password 'password' at line 
+You may change mysql password properly. Here I use user name ‘root’ and password 'Password123#@!' at line 
 
 `<name>javax.jdo.option.ConnectionPassword</name>`  in the hive-site.xml file. They are username and password of your mysql.
 
@@ -304,29 +309,21 @@ rm -rf metastore_db/
 
 Command to setup mysql root password
  
-* For mysql 5.1,
-
-https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-18-04)
-
+ 
 ```
 sudo mysql
 ```
-
-Then type the following mysql command for (mysql v.5.x).
-
-```
-ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
-```
+ 
 
 
-* For mysql 8.4,
+* For mysql 8.4+,
 
 ```
 sudo mysql_secure_installation
 
 ```
 
-Follow the prompts. When asked, VALIDATE PASSWORD component, answer No.
+Follow the prompts. When asked, VALIDATE PASSWORD component, answer Y.
 When asked, LEVEL of password validation policy. Answer 0 (LOW). The rest uses default answer.'
 
 Then try enter mysql:
@@ -335,10 +332,37 @@ Then try enter mysql:
 sudo mysql
 ```
 
-
-Then type the following mysql command for (mysql v.8.x).
 ```
-ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
+SHOW VARIABLES LIKE 'validate_password%';
+```
+The password strong policy is medium.
+
+```
++-------------------------------------------------+--------+
+| Variable_name                                   | Value  |
++-------------------------------------------------+--------+
+| validate_password.changed_characters_percentage | 0      |
+| validate_password.check_user_name               | ON     |
+| validate_password.dictionary_file               |        |
+| validate_password.length                        | 8      |
+| validate_password.mixed_case_count              | 1      |
+| validate_password.number_count                  | 1      |
+| validate_password.policy                        | MEDIUM |
+| validate_password.special_char_count            | 1      |
++-------------------------------------------------+--------+
+8 rows in set (0.02 sec)
+````
+
+To set password to be less strong.
+
+```
+SET GLOBAL validate_password.policy=LOW;
+ALTER USER 'root'@'localhost' IDENTIFIED WITH caching_sha2_password  BY 'password';
+```
+
+
+Then type the following mysql command.
+```
 FLUSH PRIVILEGES;
  
 ```
@@ -348,23 +372,26 @@ FLUSH PRIVILEGES;
 Check the authentication methods employed by each of your users again to confirm that root no longer authenticates using the auth_socket plugin:
 
 ```
-SELECT user,authentication_string,plugin,host FROM mysql.user;
+SELECT HOST, USER, plugin FROM mysql.user;
 
 ```
  
 Output
 
 ```
-+------------------+-------------------------------------------+-----------------------+-----------+
-| user             | authentication_string                     | plugin                | host      |
-+------------------+-------------------------------------------+-----------------------+-----------+
-| root             | *3636DACC8616D997782ADD0839F92C1571D6D78F | mysql_native_password | localhost |
-| mysql.session    | *THISISNOTAVALIDPASSWORDTHATCANBEUSEDHERE | mysql_native_password | localhost |
-| mysql.sys        | *THISISNOTAVALIDPASSWORDTHATCANBEUSEDHERE | mysql_native_password | localhost |
-| debian-sys-maint | *CC744277A401A7D25BE1CA89AFF17BF607F876FF | mysql_native_password | localhost |
-+------------------+-------------------------------------------+-----------------------+-----------+
-4 rows in set (0.00 sec)
+SELECT HOST, USER, plugin FROM mysql.user;
++-----------+------------------+-----------------------+
+| HOST      | USER             | plugin                |
++-----------+------------------+-----------------------+
+| localhost | debian-sys-maint | auth_socket           |
+| localhost | mysql.infoschema | caching_sha2_password |
+| localhost | mysql.session    | caching_sha2_password |
+| localhost | mysql.sys        | caching_sha2_password |
+| localhost | root             | auth_socket           |
++-----------+------------------+-----------------------+
+5 rows in set (0.01 sec)
 ```
+
 
 You can see in this example output that the root MySQL user now authenticates using a password. Once you confirm this on your own server, you can exit the MySQL shell:
 
@@ -391,7 +418,7 @@ mysql -u root -p
 mysql> drop database metastore;
 ```
 
-At the shell prompt, in hive folder, create metastore in mysql
+At the SHELL prompt, in hive folder, create metastore in mysql
 
 ```
 $HIVE_HOME/bin/schematool -initSchema -dbType mysql
