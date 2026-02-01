@@ -98,4 +98,4 @@ Add the following link
 http://localhost:8887/?token=<token>
 ```
 
-
+(https://oneuptime.com/blog/post/2026-01-15-setup-jupyter-notebook-ubuntu/view)
