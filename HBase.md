@@ -417,8 +417,16 @@ Connect to your running instance of HBase using the hbase shell command, located
 
 ```console
  ./bin/hbase 
-shell hbase(main):001:0>
+shell
+
 ```
+
+will display
+
+```
+hbase(main):001:0>
+```
+
 
 Display HBase Shell Help Text.
 
@@ -587,7 +595,7 @@ java -cp  $(hbase classpath):$(hadoop classpath) InsertData
   Testing Hbase program
 
 ```
-Create file  TestHbase.java
+Create file  TestHBase.java
 ```
 
 
@@ -708,7 +716,7 @@ hadoop dfs -mkdir /data
 hadoop dfs -copyFromLocal test.csv /data/test.csv
 ```
 
-Import data at shell prompt:
+Import data at shell prompt: (NOT WORK YET)
 
 ```
 hbase org.apache.hadoop.hbase.mapreduce.ImportTsv -Dimporttsv.separator=, -Dimporttsv.columns="HBASE_ROW_KEY,temp:in,temp:out" test2 hdfs://localhost:9000/data/test.csv
