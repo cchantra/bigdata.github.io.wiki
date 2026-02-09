@@ -330,7 +330,7 @@ The DISTINCT statement is used to remove duplicated records. It works only on en
 Let’s illustrate this with an example:
 
 ```
- movies_with_dups = LOAD '/pig_data/movies_with_duplicates.csv' USING PigStorage(',') as (id:int,name:chararray,year:int,rating:double,duration:int); 
+ movies_with_dups = LOAD 'hdfs://localhost:9000/pig_data/movies_with_duplicates.csv' USING PigStorage(',') as (id:int,name:chararray,year:int,rating:double,duration:int); 
  DUMP movies_with_dups;
 ```
 
