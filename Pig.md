@@ -293,7 +293,9 @@ You can check the result by dumping the count_by_year relation on the screen.
 
 We know in advance that the total number of movies in the data set is 49590. We can check to see if our GROUP operation is correct by verify the total of the COUNT field. If the sum of the count field is 49590 we can be confident that our grouping has worked correctly.
 
- ```   group_all = GROUP count_by_year ALL; 
+ ```  
+  group_all = GROUP count_by_year ALL; 
+
   sum_all = FOREACH group_all GENERATE SUM(count_by_year.$1);
 ```
 
