@@ -171,8 +171,5 @@ Total records proactively spilled: 0
 
 ```
 
-# References
-
-(https://www.codementor.io/sheena/extending-hadoop-apache-pig-with-python-udfs-du107mj6t)
-
+ 
 
