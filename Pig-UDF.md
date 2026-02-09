@@ -46,6 +46,22 @@ note that the default pythonpath for pigudf is `$PIG_HOME/src/python/streaming `
 so we have to move the pig_utils.py there.
 
 
+Then, assume you have demo2.txt as
+
+```
+chantana
+anon
+ken
+joey
+
+```
+
+copy to hdfs
+
+```
+hdfs dfs -put demo2.txt /
+```
+
 # register python
 
 Assume you have demo2.txt on hdfs
@@ -55,8 +71,17 @@ pig -x local
 grunt>REGISTER '/home/hadoop/pig/myscripts/my_udfs.py' using jython as my_special_udfs
 ```
 
-# load data 
-** data must be in hdfs **
+Type the following, to load data
+
+```
+users = LOAD 'hdfs://localhost:9000/demo2.txt'
+        USING PigStorage(',')
+        AS (name:chararray);
+```
+ 
+
+Register the udf
+
 ```
 grunt>REGISTER '/home/hadoop/pig/myscripts/my_udfs.py' using jython as my_special_udfs
 grunt>dump users
@@ -89,7 +114,7 @@ job_local1364112294_0003
 
 ```
 
-#  use udfs
+#  next, use udfs
 
 ```console
 
@@ -161,13 +186,10 @@ Total records proactively spilled: 0
 
 2018-12-19 20:43:17,184 [main] INFO  org.apache.hadoop.mapreduce.lib.input.FileInputFormat - Total input files to process : 1
 2018-12-19 20:43:17,185 [main] INFO  org.apache.pig.backend.hadoop.executionengine.util.MapRedUtil - Total input paths to process : 1
-(chantana,hello worldchantana)
-(anon,hello worldanon)
-(mudang,hello worldmudang)
-(march,hello worldmarch)
-(nack,hello worldnack)
-(boss,hello worldboss)
-(kris,hello worldkris)
+(hello worldchantana)
+(hello worldanon)
+(hello worldken)
+(hello worldjoey)
 
 ```
 
