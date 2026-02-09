@@ -181,7 +181,7 @@ The above statements filters the alias movies and store the results in a new ali
 The DUMP command is only used to display information onto the standard output. If you need to store the data to a local file you can use the following command: (save to hdfs)
 
 ```
-store movies_greater_than_four into ' /movies_greater_than_four';
+store movies_greater_than_four into 'movies_greater_than_four';
 ```
 
 More on Pig
