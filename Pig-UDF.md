@@ -9,6 +9,10 @@ wget -O pig_utils.py  https://raw.githubusercontent.com/cchantra/bigdata.github.
 
 Then move ` pig_utils.py` to `$PIG_HOME/src/python/streaming/pig_utils.py`
 
+
+mv pig_utils.py. $PIG_HOME/src/python/streaming/pig_utils.py
+
+
 where `$PIG_HOME `is your pig installation.
 
 add the following to .bashrc
@@ -54,7 +58,7 @@ grunt>REGISTER '/home/hadoop/pig/myscripts/my_udfs.py' using jython as my_specia
 # load data 
 ** data must be in hdfs **
 ```
-grunt>users = LOAD 'hdfs://localhost:9000/demo2.txt' AS (name: chararray);
+grunt>REGISTER '/home/hadoop/pig/myscripts/my_udfs.py' using jython as my_special_udfs
 grunt>dump users
 
 Counters:
