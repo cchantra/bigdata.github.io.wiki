@@ -354,7 +354,10 @@ Let’s illustrate this with an example:
 
 You see that there are are duplicates in this data set. Now let us list the distinct records present movies_with_dups:
 
-```no_dups = DISTINCT movies_with_dups;  
+ 
+
+```
+no_dups = DISTINCT movies_with_dups;  
 DUMP no_dups;
 ```
 
@@ -375,7 +378,8 @@ DUMP no_dups;
 
 Use the LIMIT keyword to get only a limited number for results from relation.
 
-```top_10_movies = LIMIT movies 10;
+```
+top_10_movies = LIMIT movies 10;
  DUMP top_10_movies;
 ```
 
@@ -396,7 +400,8 @@ Use the LIMIT keyword to get only a limited number for results from relation.
 
 Use the sample keyword to get sample set from your data.
 
-``` sample_10_percent = sample movies 0.1; 
+``` 
+sample_10_percent = sample movies 0.1; 
 DUMP sample_10_percent;
 ```
 
