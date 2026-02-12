@@ -115,8 +115,7 @@ Following the instructions in https://graphframes.github.io/quick-start.html
 
 # Try Example
 
-(https://towardsdatascience.com/graphframes-in-jupyter-a-practical-guide-9b3b346cebc5)
-
+ 
 To import
 
 ```
