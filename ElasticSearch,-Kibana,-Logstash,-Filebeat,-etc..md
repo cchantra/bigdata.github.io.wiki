@@ -972,8 +972,7 @@ https://sematext.com/blog/kafka-connect-elasticsearch-how-to/
 
 <img width="698" alt="Screen Shot 2567-04-22 at 17 24 56" src="https://github.com/cchantra/bigdata.github.io/assets/9667857/d30228e3-2576-4645-bfeb-7e99ef885393">
 
-Use Kafka connect (https://github.com/confluentinc/kafka-connect-elasticsearch)
-Example simple setup: we already have a logs topic created in Kafka and we would like to send data to an index called logs_index in Elasticsearch. To simplify our test we will use Kafka Console Producer to ingest data into Kafka.
+ 
 
 Use Kafka connect (https://github.com/confluentinc/kafka-connect-elasticsearch)
 Example simple setup: we already have a logs topic created in Kafka and we would like to send data to an index called logs_index in Elasticsearch. To simplify our test we will use Kafka Console Producer to ingest data into Kafka.
