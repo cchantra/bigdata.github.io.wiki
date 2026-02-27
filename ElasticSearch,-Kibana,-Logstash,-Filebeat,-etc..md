@@ -1114,7 +1114,7 @@ Compared this in  Kibana: for message keyword "Nike"
 
 # Elastic Cluster
 
-[Google Doc](https://docs.google.com/document/d/1CpEH0sn63ncHAik7muH_13WJaJGr_sgY9yYvo2xiNBo/edit?usp=sharing)
+https://docs.google.com/document/d/1CpEH0sn63ncHAik7muH_13WJaJGr_sgY9yYvo2xiNBo/edit?usp=sharing
 
 
 
