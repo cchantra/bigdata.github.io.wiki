@@ -1112,8 +1112,14 @@ Compared this in  Kibana: for message keyword "Nike"
 
 <img width="515" alt="Screen Shot 2567-04-22 at 17 31 04" src="https://github.com/cchantra/bigdata.github.io/assets/9667857/89e0416b-ba2c-47bd-b9bf-c00d51efdd64">
 
+# Elastic Cluster
+
+[Google Doc](https://docs.google.com/document/d/1CpEH0sn63ncHAik7muH_13WJaJGr_sgY9yYvo2xiNBo/edit?usp=sharing)
+
 
 
 # Refereces:
 
 https://www.elastic.co/guide/en/elasticsearch/reference/master/starting-elasticsearch.html
+
+
