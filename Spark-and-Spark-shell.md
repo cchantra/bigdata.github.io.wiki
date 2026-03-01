@@ -594,7 +594,11 @@ mkdir -p ~/spark/java_example/src/main/java
 should output
 
 ```console
-./pom.xml ./src ./src/main ./src/main/java ./src/main/java/SimpleApp.java
+./pom.xml 
+./src 
+./src/main 
+./src/main/java 
+./src/main/java/SimpleApp.java
 ```
 
 install maven
