@@ -586,6 +586,11 @@ create  ./src/main/java/ according to mvn structure.
 mkdir -p ~/spark/java_example/src/main/java
 ```
 
+Then move java file,
+
+```
+cp SimpleApp.java src/main/java/
+```
 
 ```
  find .
@@ -631,7 +636,7 @@ Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexu
 Then run it.
 
 ```
-/home/hadoop/spark/bin/spark-submit \
+SPARK_LOCAL_IP=<yourvmip> /home/hadoop/spark/bin/spark-submit \
   --class "SimpleApp" \
   --master local[4] \
   target/simple-project-1.0.jar
