@@ -481,7 +481,7 @@ Then use spark-submit to run your application
 
 
 ```
- 
+bin/spark-submit  --master local[4]   SimpleApp.py
 ```
 
 Results:
