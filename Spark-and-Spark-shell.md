@@ -120,7 +120,11 @@ Then, it is prompted as:
 scala> 
 ```
 
-Try typing,
+Try typing, on the prompt
+
+```console
+scala> 
+```
 
 ```
  val data = 1 to 10000
@@ -130,13 +134,13 @@ Try typing,
 To create RDD,
 
 ```console
-scala>  val distData = sc.parallelize(data)
+ val distData = sc.parallelize(data)
 ```
 
 use filter
 
 ```console
-scala> distData.filter(_ < 10).collect()
+distData.filter(_ < 10).collect()
 ```
 
 
@@ -180,6 +184,7 @@ hadoop fs -put auctiondata.csv /spark_data
 ./bin/spark-shell --master local[4]
 ```
 
+on scala prompt
 
 ```console
 
@@ -338,13 +343,18 @@ Important note: the duration attribute highly affects the output target (e.g., i
 
 *  poutcome (outcome of the previous marketing campaign: 'failure','nonexistent','success')
 
+copy to hdfs
+
+```
+hdfs dfs -put bank.csv /spark_data/bank.csv
+```
+
 ``` 
 bin/spark-shell
 ```
 
 ```console
-scala> val bankDataFrame = spark.read.format("csv").option("inferSchema",true).load("/spark_data/bank.csv").toDF("age","job","marital","education","default","balance",
-"housing","loan","contact","day","month","duration","campaign","pdays","previous","poutcome","deposit")
+scala> val bankDataFrame = spark.read.format("csv").option("inferSchema",true).load("hdfs://localhost:9000/spark_data/bank.csv").toDF("age","job","marital","education","default","balance","housing","loan","contact","day","month","duration","campaign","pdays","previous","poutcome","deposit")
 
 scala> bankDataFrame.filter($"age" < 30).show()
 
@@ -471,7 +481,7 @@ Then use spark-submit to run your application
 
 
 ```
- bin/spark-submit  --master local[4]   SimpleApp.py 
+ 
 ```
 
 Results:
