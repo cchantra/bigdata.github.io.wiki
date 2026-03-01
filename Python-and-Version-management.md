@@ -23,11 +23,12 @@ pyenv install 3.8
 ```
 
 Set Python 3.8 as the default for your user or a specific project:
+Set as global default for your user
 ```
-# Set as global default for your user
+
 pyenv global 3.8
-```
-# Or set for a specific project directory
+ 
+Or set for a specific project directory
 
 ```
 cd my_project_folder
