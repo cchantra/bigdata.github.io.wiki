@@ -528,7 +528,7 @@ public class SimpleApp {
 
     JavaSparkContext sc = new JavaSparkContext("local", "Simple App",
 
-      "$YOUR_SPARK_HOME", new String[]{"target/simple-project-1.0.jar"});
+      "$SPARK_HOME/java_example", new String[]{"target/simple-project-1.0.jar"});
 
     JavaRDD<String> logData = sc.textFile(logFile).cache();
 
