@@ -1,4 +1,6 @@
 
+Prerequisite: Use python version the same as spark
+
 Use python with graph. We need graphFrame. 
 
 (https://spark-packages.org/package/graphframes/graphframes)
