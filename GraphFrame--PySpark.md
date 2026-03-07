@@ -64,18 +64,7 @@ in /home/hadoop/spark/conf/spark-env.sh add the line.
 cp /home/hadoop/spark/conf/spark-env.sh.template  /home/hadoop/spark/conf/spark-env.sh
 ```
 
-obtain the library
-
-```
-wget https://github.com/cchantra/bigdata.github.io/raw/refs/heads/master/spark/graphframes-0.8.2-spark3.1-s_2.12.jar
-```
-
-move to spark folder
-
-```
-mv graphframes-0.8.2-spark3.1-s_2.12.jar ~/spark/jars
-
-```
+ 
 add the line `vi /home/hadoop/spark/conf/spark-env.sh`
 
 
