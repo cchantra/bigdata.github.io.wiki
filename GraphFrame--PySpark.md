@@ -20,7 +20,7 @@ jar xf  graphframes-0.8.2-spark3.1-s_2.12.jar
 You get the folder graphframes under /home/hadoop
 
 ```
-mv graphframes-0.8.2-spark3.1-s_2.12.jar /home/hadoop/spark/jars
+cp graphframes-0.8.2-spark3.1-s_2.12.jar /home/hadoop/spark/jars
 ```
 
 
@@ -40,7 +40,7 @@ tar xvf jars.tar.gz
 ```
 
 ```
-mkdir -p ~/.ivy2/jars
+mkdir -p ~/.ivy2
 mv jars ~/.ivy2/jars
 ```
 
@@ -73,6 +73,7 @@ add the line `vi /home/hadoop/spark/conf/spark-env.sh`
 
 export PYTHONPATH=$PYTHONPATH:/home/hadoop/.ivy2/jars:/home/hadoop/spark/jars:.
 export PATH=$PATH:/home/hadoop/.local/bin
+export PATH=$PATH:/home/hadoop/spark/bin
 export SPARK_HOME=/home/hadoop/spark
 export PYTHONPATH=$SPARK_HOME/python:$SPARK_HOME/python/lib/py4j-0.10.8.1-src.zip:$PYTHONPATH
 ```
@@ -89,12 +90,7 @@ you can put option port if you have problem with port conflict.
 pyspark --jars   /home/hadoop/spark/jars/graphframes-0.8.2-spark3.1-s_2.12.jar --conf spark.ui.port=4099
 
  ```
-
-OR
-
-```
-pyspark --packages graphframes:graphframes:0.8.2-spark3.1-s_2.12   --conf spark.ui.port=4099
-```
+ 
 
 Following the instructions in https://graphframes.github.io/quick-start.html
 
