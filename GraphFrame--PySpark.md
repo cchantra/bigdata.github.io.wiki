@@ -23,6 +23,7 @@ You get the folder graphframes under /home/hadoop
 
 ```
 cp graphframes-0.8.2-spark3.1-s_2.12.jar /home/hadoop/spark/jars
+cp graphframes-0.8.2-spark3.1-s_2.12.jar /home/hadoop/spark
 ```
 
 
@@ -784,7 +785,9 @@ PYSPARK_DRIVER_PYTHON=jupyter PYSPARK_DRIVER_PYTHON_OPTS="notebook --no-browser"
 Or if using jupyter-lab
 
 ```
-PYSPARK_DRIVER_PYTHON=jupyter-lab PYSPARK_DRIVER_PYTHON_OPTS="notebook --no-browser" pyspark --py-files  graphframes-0.8.2-spark3.1-s_2.12.jar --jars graphframes-0.8.2-spark3.1-s_2.12.jar
+PYSPARK_DRIVER_PYTHON=jupyter-lab PYSPARK_DRIVER_PYTHON_OPTS="notebook --no-browser " pyspark --py-files  graphframes-0.8.2-spark3.1-s_2.12.jar --jars graphframes-0.8.2-spark3.1-s_2.12.jar
+
+PYSPARK_DRIVER_PYTHON=jupyter PYSPARK_DRIVER_PYTHON_OPTS="notebook --no-browser --port=8889 --NotebookApp.token='' --NotebookApp.password='' " pyspark --py-files  graphframes-0.8.2-spark3.1-s_2.12.jar --jars graphframes-0.8.2-spark3.1-s_2.12.jar
 
 wget https://raw.githubusercontent.com/cchantra/bigdata.github.io/refs/heads/master/spark/graphframe.ipynb
 ```
