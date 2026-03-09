@@ -95,7 +95,7 @@ pyspark --jars   /home/hadoop/spark/jars/graphframes-0.8.2-spark3.1-s_2.12.jar -
  ```
  
 
-Following the instructions in https://graphframes.github.io/quick-start.html
+Following the instructions in  https://graphframes.io/03-tutorials/01-tutorials.html
 
 1.We need to prepare two Data Frames, one for edges and one for vertices (nodes). The DataFrames can be constructed from a set of manually-type given data points (which is ideal for testing and small set of data), or from a given Hive query or simply constructing DataFrame from a CSV (text file) using the approaches explained in the first post
 
