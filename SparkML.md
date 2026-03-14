@@ -24,7 +24,7 @@ for  hdfs
 pip3 install pyspark --user
 ```
 
-Install Jupyter notebook at user hadoop (you can skip this if you have it)
+## Install Jupyter notebook at user hadoop (you can skip this if you have it)
 ```
 
 sudo apt update
