@@ -70,7 +70,10 @@ From jupyter directory ,edit the jupyter_notebook_config.py
 
 .jupyter folder  at your home. Add the following lines.
 ```
-c.NotebookApp.token = '' c.NotebookApp.password = u'' c.NotebookApp.open_browser = True c.NotebookApp.ip = 'localhost'
+c.NotebookApp.token = '' 
+c.NotebookApp.password = u'' 
+c.NotebookApp.open_browser = True 
+c.NotebookApp.ip = 'localhost'
 ```
 
  Next create  ssh tunnel to jupyter notebook port.
