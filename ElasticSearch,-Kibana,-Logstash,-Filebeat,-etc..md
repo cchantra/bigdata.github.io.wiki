@@ -46,7 +46,7 @@ or run as a service
 
 create service file  where  hadoop is user name and group name
 
-`vi /usr/lib/systemd/system/elastic.service`
+`sudo vi /usr/lib/systemd/system/elastic.service`
 
 ```
 [Unit]
