@@ -336,7 +336,13 @@ The smallest index we can have is one with a single shard. This setup may be sma
 Follow the instruction in: https://stackify.com/elasticsearch-tutorial/
 
 
-1. to create index 2. read index 3. update  4. search
+1. to create index 
+
+2. read index
+
+3. update  
+
+4. search
 https://www.elastic.co/blog/a-practical-introduction-to-elasticsearch
 https://www.elastic.co/guide/en/kibana/current/getting-started.html
 
