@@ -123,7 +123,7 @@ curl -X GET "http://localhost:9200/?pretty"
 
 If get killed, you may try to increase jvm heap size
 
-in `elasticsearch/conf `directory
+in `elasticsearch/config `directory
 
 file jvm.options
 
@@ -219,7 +219,10 @@ Allow port:
 sudo ufw allow 5601/tcp
 ```
 
-Then tunnel to  localhost port 5601 to university firewall from your machine
+http://<yourip>:5601
+
+Optional:
+tunnel to  localhost port 5601 to university firewall from your machine
 
 ```
 ssh -N -L 5601:localhost:5601 hadoop@10.3.133.xx   -vv
@@ -231,10 +234,13 @@ Navigate to : see the sample dashboard
 http://localhost:5601
 ```
 
+OR
+
+
 Try elasticsearch  using UI
 
 ```
-http://localhost:5601/app/kibana#/dev_tools/console?_g=()
+http://<yourip>:5601/app/kibana#/dev_tools/console?_g=()
 ```
 
  A request to Elasticsearch consists of the same parts as any HTTP request:
