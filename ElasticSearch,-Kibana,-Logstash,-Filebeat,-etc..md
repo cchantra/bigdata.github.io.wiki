@@ -219,7 +219,7 @@ Allow port:
 sudo ufw allow 5601/tcp
 ```
 
-http://<yourip>:5601
+http://yourip:5601
 
 Optional:
 tunnel to  localhost port 5601 to university firewall from your machine
